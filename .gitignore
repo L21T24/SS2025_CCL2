@@ -3,3 +3,5 @@ Backend/node_modules
 
 Backend/.env
 Frontend/.env
+
+.idea
