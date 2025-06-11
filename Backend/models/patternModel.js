@@ -1,7 +1,7 @@
 const db = require('../services/database').config;
 
 let getPatterns = () => new Promise((resolve, reject) => {
-    db.query('SELECT * FROM pattern', (err, results, fields) => {
+    db.query('SELECT * FROM pattern_projects', (err, results, fields) => {
         if (err) {
             reject(err);
         } else {

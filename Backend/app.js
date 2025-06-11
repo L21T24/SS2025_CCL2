@@ -1,27 +1,25 @@
-
 // Import the Express framework
-// manages middle ware its framework for node.js
 const express = require("express");
-// Create an instance of an Express application
 const app = express();
-// Define the port where the server will listen for requests
 const port = 3000;
 
+// Load environment variables from .env file
 require("dotenv").config();
 
-const db = require('./services/database.js')
-
-app.use(express.json());
-
-const indexRouter = require ('./routes/index.js')
-
+// Enable Cross-Origin Resource Sharing (CORS)
 const cors = require('cors');
 app.use(cors());
 
-app.use('/', indexRouter);
+// Parse incoming JSON requests
+app.use(express.json());
 
+// Import your routers
+const indexRouter = require('./routes/index.js');
 
+// Use routers
+app.use('/', indexRouter); // This handles routes defined in index.js (like /patterns)
 
+// Start the server
 app.listen(port, () => {
-    console.log(`Server running on http://127.0.0.1:${port}`);
+    console.log(`✅ Server running at http://127.0.0.1:${port}`);
 });
