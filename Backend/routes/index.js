@@ -12,7 +12,19 @@ router.get('/', (req, res) => {
 
 router.get('/patterns', patternController.getPatterns);
 
+router.get('/user/:id', userController.getUser);
+router.post('/user/:id', userController.updateUser)
+//router.post('/:id/delete', userController.deleteUser);
+router.delete('/user/:id', userController.deleteUser);
 
 
+router.get('/add', (req, res) => {
+    res.send('This route only accepts POST to register a user.');
+});
 
+router.post('/add', userController.registerUser)
+
+router.get('/patterns/:id', patternController.getPattern)
+
+router.post('/patterns/new' , patternController.newPattern)
 module.exports = router;
