@@ -6,7 +6,7 @@ const authenticationService = require('../services/authentication');
 
 
 router.get('/', (req, res) => {
-    res.send('Pattern Controller loaded so easy ez ez max is the best.');
+    res.send('Homepage?');
 });
 
 router.get('/patterns', patternController.getPatterns);

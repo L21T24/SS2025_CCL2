@@ -6,6 +6,7 @@ const bcrypt = require("bcrypt");
 let getPatterns = () => new Promise((resolve, reject) => {
     db.query('SELECT * FROM pattern_projects', (err, results, fields) => {
         if (err) {
+            console.log(err);
             reject(err);
         } else {
             resolve(results); // or resolve({ patterns: results })
