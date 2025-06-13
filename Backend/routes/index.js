@@ -1,9 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const patternController = require('../controllers/patternController');
-const patternModel = require('../models/patternModel');
 const userController = require('../controllers/userController');
-const userModel = require('../models/userModel');
+const authenticationService = require('../services/authentication');
 
 
 router.get('/', (req, res) => {
@@ -13,9 +12,6 @@ router.get('/', (req, res) => {
 router.get('/patterns', patternController.getPatterns);
 
 router.get('/user/:id', userController.getUser);
-router.post('/user/:id', userController.updateUser)
-//router.post('/:id/delete', userController.deleteUser);
-router.delete('/user/:id', userController.deleteUser);
 
 
 router.get('/add', (req, res) => {
@@ -24,7 +20,25 @@ router.get('/add', (req, res) => {
 
 router.post('/add', userController.registerUser)
 
+router.post('/login', userController.loginUser); // assumes you made one
+
+
 router.get('/patterns/:id', patternController.getPattern)
 
+
+
+
+
+
+router.use(authenticationService.authenticateJWT);
+
 router.post('/patterns/new' , patternController.newPattern)
+router.put('/patterns/:id', patternController.updatePattern)
+router.delete('/patterns/:id', patternController.deletePattern)
+router.put('/user/:id', userController.updateUser)
+router.delete('/user/:id', userController.deleteUser);
+
+
+
+
 module.exports = router;

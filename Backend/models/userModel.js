@@ -51,6 +51,7 @@ let updateUser = (userData) => new Promise(async (resolve, reject) => {
 });
 
 let registerUser = (userData) => new Promise(async (resolve, reject) => {
+    console.log(userData);
     userData.password = await bcrypt.hash(userData.password, 10);
     let sql = "INSERT INTO user (username, email, password, profile_picture, bio, favourite_yarn, crochet_level) VALUES (" +
         db.escape(userData.username) + ", " +
@@ -72,6 +73,22 @@ let registerUser = (userData) => new Promise(async (resolve, reject) => {
 
             resolve(userData); // or result.insertId etc.
         }
+    });
+});
+
+let loginUser = ( {email, password} ) => new Promise((resolve, reject) => {
+
+    db.query('SELECT * FROM user WHERE email = ?', [email], async (err, results) => {
+        console.log(err)
+        if (err) return reject(err);
+        if (results.length === 0) return reject(new Error('Email not found'));
+
+        const user = results[0];
+        const match = await bcrypt.compare(password, user.password);
+
+        if (!match) return reject(new Error('Incorrect password'));
+
+        resolve(user);
     });
 });
 
@@ -97,5 +114,6 @@ module.exports = {
     getUser,
     updateUser,
     registerUser,
-    deleteUser
+    deleteUser,
+    loginUser
 }

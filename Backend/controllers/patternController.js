@@ -1,4 +1,5 @@
 const patternModel = require("../models/patternModel.js");
+//const {deletePattern} = require("../models/patternModel");
 
 function getPatterns (req, res, next){
     patternModel.getPatterns()
@@ -25,16 +26,31 @@ function newPattern(req, res, next) {
         });
 }
 
-function updatePattern (req, res, next) {
-    patternModel.updatePattern(req.body)
-        .then(pattern => res.json({pattern}))
-        .catch(err => res.json(err))
+function updatePattern(req, res, next) {
+    const patternData = req.body.pattern; // matches your Postman body
+    patternData.pattern_id = req.params.id; // sync with route param
+
+    patternModel.updatePattern(patternData)
+        .then(updated => res.status(200).json({ pattern: updated }))
+        .catch(err => {
+            console.error("Update failed:", err);
+            res.status(500).json({ error: err.message });
+        });
 }
 
+
+
+function deletePattern (req, res, next) {
+    patternModel.deletePattern(req.params.id)
+        .then(pattern => res.redirect('/'))
+        .catch(err => res.sendStatus(500))
+}
 
 module.exports = {
     getPatterns,
     getPattern,
     newPattern,
+    updatePattern,
+    deletePattern,
 
 }

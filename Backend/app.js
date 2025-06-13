@@ -13,6 +13,10 @@ app.use(cors());
 // Parse incoming JSON requests
 app.use(express.json());
 
+
+const cookieParser = require("cookie-parser");
+app.use(cookieParser());
+
 // Import your routers
 const indexRouter = require('./routes/index.js');
 

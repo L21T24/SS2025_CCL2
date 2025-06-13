@@ -1,4 +1,7 @@
+const {} = require("../controllers/patternController");
 const db = require('../services/database').config;
+const{resolve} = require('node:dns');
+const bcrypt = require("bcrypt");
 
 let getPatterns = () => new Promise((resolve, reject) => {
     db.query('SELECT * FROM pattern_projects', (err, results, fields) => {
@@ -23,6 +26,7 @@ let getPattern = (id) => new Promise((resolve, reject) => {
 });
 
 let newPattern = (patternData) => new Promise((resolve, reject) => {
+    console.log(patternData);
     const sql = "INSERT INTO pattern_projects (title, description, yarn_used, pattern_text, image, user_id) VALUES (" +
         db.escape(patternData.title) + ", " +
         db.escape(patternData.description) + ", " +
@@ -43,6 +47,40 @@ let newPattern = (patternData) => new Promise((resolve, reject) => {
     });
 });
 
+let updatePattern = (patternData) => new Promise(async (resolve, reject) => {
+
+    //userData.password = await bcrypt.hash(userData.password, 10);
+
+    let sql = "UPDATE pattern_projects SET " +
+        "title = " + db.escape(patternData.title) + ", " +
+        "description = " + db.escape(patternData.description) + ", " +
+        "yarn_used = " + db.escape(patternData.yarn_used) + ", " +
+        "pattern_text = " + db.escape(patternData.pattern_text) + ", " +
+        "image = " + db.escape(patternData.image) +
+        " WHERE project_id = " + parseInt(patternData.pattern_id);
+
+
+    db.query(sql, function (err, result) {
+        if (err) {
+            reject(err);
+        } else {
+            resolve(patternData);
+        }
+    })
+});
+
+let deletePattern = (patternId) => new Promise((resolve, reject) => {
+    const sql = "DELETE FROM pattern_projects WHERE project_id = " + parseInt(patternId);
+
+    db.query(sql, function (err, result) {
+        if (err) {
+            return reject(err);
+        }
+        resolve();
+    });
+});
+
+
 
 
 
@@ -51,4 +89,6 @@ module.exports = {
     getPatterns,
     getPattern,
     newPattern,
+    updatePattern,
+    deletePattern,
 };
