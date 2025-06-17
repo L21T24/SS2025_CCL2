@@ -33,10 +33,7 @@ export const addUser = async (userData) => {
     const response = await fetch('http://localhost:3000/users', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(userData),
+        body: userData, // userData is FormData
     });
 
     if (!response.ok) {
@@ -46,25 +43,16 @@ export const addUser = async (userData) => {
         throw error;
     }
 
-    return await response.json(); // return newly created user
+    return await response.json(); // newly created user
 };
 
 
-export const updateUser = async (id, userData, token) => {
-    console.log(id, userData, token, JSON.stringify(userData))
-    const userDataObject = {};
-    userData.forEach(function (value, key) {
-        userDataObject[key] = value;
-    })
 
+export const updateUser = async (id, formData) => {
     const response = await fetch(`http://localhost:3000/user/${id}`, {
         method: 'PUT',
         credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-           // Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(userData),
+        body: formData // DO NOT set Content-Type manually
     });
 
     if (!response.ok) {
@@ -104,8 +92,7 @@ export const addPattern = async (patternData) => {
 
     if (!response.ok) {
         const errorData = await response.json();
-        const error = new Error(errorData.message || 'Failed to create pattern');
-        error.status = response.status;
+        const error = new Error(errorData.message || 'Failed to create user');
         throw error;
     }
 

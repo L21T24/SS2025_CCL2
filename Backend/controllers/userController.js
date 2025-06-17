@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 
 function getUser(req, res, next) {
+
     // Call userModel to get one user by ID from the URL (req.params.id)
     userModel.getUser(req.params.id) // user id
         // If successful, render the 'user' view and sends the user data to it
@@ -16,15 +17,28 @@ function getUser(req, res, next) {
         });
 }
 
-function updateUser(req, res, next) {
-    const userData = req.body.user;
-    // Call userModel to update the user with the data from the form (req.body)
-    userModel.updateUser(userData)
-        // If successful, render the 'user' view and show the updated user data
-        .then(user => res.json({user}))
-        // If there is an error, send HTTP status 500 (server error)
-        .catch(err => res.sendStatus(500));
-}
+const updateUser = async (req, res) => {
+    const userId = req.params.id;
+
+    const userData = {
+        username: req.body.username,
+        email: req.body.email,
+        password: req.body.password,
+        profile_picture: req.file ? req.file.buffer : null, // multer reads buffer
+        bio: req.body.bio,
+        favourite_yarn: req.body.favourite_yarn,
+        crochet_level: req.body.crochet_level
+    };
+
+    try {
+        const result = await userModel.updateUser(userId, userData);
+        res.status(200).json({ message: "User updated", result });
+    } catch (err) {
+        console.error("Error updating user:", err);
+        res.status(500).json({ message: "Failed to update user", error: err.message });
+    }
+};
+
 
 function registerUser(req, res) {
     userModel.registerUser(req.body)

@@ -15,6 +15,8 @@ function LoginPage() {
         try {
             const data = await login(email, password);
             localStorage.setItem('token', data.token);
+            localStorage.setItem('user_id', data.userId);
+            console.log(data)
             navigate('/user');
         } catch (error) {
             setError(error.message);

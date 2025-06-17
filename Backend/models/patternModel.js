@@ -26,29 +26,34 @@ let getPattern = (id) => new Promise((resolve, reject) => {
     });
 });
 
-const patternModel = require('../models/patternModel');
 
-const newPattern = async (req, res) => {
-    try {
-        console.log("req.body:", req.body);  // Check if data comes through
-        console.log("req.file:", req.file);  // If you add image handling later
+let newPattern = (patternData) => new Promise((resolve, reject) => {
+    const db = require('../services/database').config;
 
-        const patternData = {
-            title: req.body.title,
-            description: req.body.description,
-            yarn_used: req.body.yarn_used,
-            pattern_text: req.body.pattern_text,
-            image: null, // or req.file.filename later
-            user_id: req.body.user_id, // Will be undefined if you're not sending it
-        };
+    const sql = `INSERT INTO pattern_projects 
+        (title, description, yarn_used, pattern_text, image, user_id)
+        VALUES (?, ?, ?, ?, ?, ?)`;
 
-        const result = await patternModel.newPattern(patternData);
-        res.status(201).json({ message: "Pattern created", id: result.insertId });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Error creating pattern", error: error.message });
-    }
-};
+    const values = [
+        patternData.title,
+        patternData.description,
+        patternData.yarn_used,
+        patternData.pattern_text,
+        patternData.image,       // For now: null (until you add image upload)
+        patternData.user_id
+    ];
+
+    console.log(values);
+    console.log(sql)
+    db.query(sql, values, (err, result) => {
+        if (err) {
+            console.error("Insert pattern error:", err);
+            return reject(err);
+        }
+        resolve(result); // result.insertId will be returned
+    });
+});
+
 
 
 let updatePattern = (patternData) => new Promise(async (resolve, reject) => {

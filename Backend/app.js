@@ -12,7 +12,7 @@ require("dotenv").config();
 
 // Enable Cross-Origin Resource Sharing (CORS)
 app.use(cors({
-    origin: 'http://localhost:5180',
+    origin: 'http://localhost:5181',
     credentials: true,
 }));
 app.use(cookieParser());

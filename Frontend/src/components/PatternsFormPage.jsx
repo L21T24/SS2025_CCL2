@@ -10,7 +10,7 @@ function PatternFormPage() {
 
     const [formData, setFormData] = useState({
         title: '',
-        user_id: '', // You might want to fill this based on token/user context
+        user_id: localStorage.getItem('user_id'), // You might want to fill this based on token/user context
         description: '',
         yarn_used: '',
         pattern_text: '',
@@ -57,35 +57,29 @@ function PatternFormPage() {
         }));
     };
 
+
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         const form = new FormData();
         for (const key in formData) {
-            if (formData[key] !== null) {
+            if (formData[key] !== null && formData[key] !== undefined) {
                 form.append(key, formData[key]);
             }
         }
 
         try {
-            const token = localStorage.getItem('token');
-            let response;
-
-            if (isEdit) {
-                response = await updatePattern(id, form, token);
-            } else {
-                response = await addPattern(form, token);
-            }
-
-            //if (!response.ok) throw new Error('Request failed');
-
-            alert(isEdit ? 'Pattern updated!' : 'Pattern created!');
-            navigate('/patterns');
-        } catch (err) {
-            console.error(err);
-            alert('Something went wrong.');
+            //const token = localStorage.getItem('token');
+            const response = await addPattern(formData);
+            console.log(form)
+            console.log(response)
+            console.log('Pattern added successfully:', response);
+        } catch (error) {
+            console.error('Error adding pattern:', error);
         }
     };
+
 
     return (
         <>

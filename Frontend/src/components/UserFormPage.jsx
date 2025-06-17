@@ -4,9 +4,6 @@ import { getUserById, updateUser, addUser } from '../services/apiService';
 import Header from "./Header.jsx";
 
 
-
-
-
 function UserFormPage() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -35,7 +32,16 @@ function UserFormPage() {
                     const token = localStorage.getItem('token');
                     const user = await getUserById(id); // took token out
                     console.log(user);
-                    setFormData({ ...user, password: '' });
+                    setFormData({
+                        username: user.username || '',
+                        email: user.email || '',
+                        password: '',
+                        profile_picture: null, // reset, do not carry over BLOB
+                        bio: user.bio || '',
+                        favourite_yarn: user.favourite_yarn || '',
+                        crochet_level: user.crochet_level || '',
+                        isAdmin: user.isAdmin || false
+                    });
                 } catch (err) {
                     setError('Could not load user.');
                     console.error(err);
@@ -57,7 +63,7 @@ function UserFormPage() {
         const file = e.target.files[0];
         setFormData(prev => ({
             ...prev,
-            images: file
+            profile_picture: file
         }));
     };
 
@@ -72,24 +78,24 @@ function UserFormPage() {
         }
 
         try {
-            //const token = localStorage.getItem('token');
             let response;
 
             if (isEdit) {
-                response = await updateUser(id, formData);
+                response = await updateUser(id, form);
+                alert('User updated!');
             } else {
-                response = await addUser(formData);
+                response = await addUser(form);
+                alert('User created!');
             }
 
-            //if (!response.ok) throw new Error('Request failed');
-
-            alert(isEdit ? 'User updated!' : 'User created!');
-            navigate('/users'); // or wherever you want to go next
+            navigate('/users');
         } catch (err) {
             console.error(err);
             alert('Something went wrong.');
         }
     };
+
+
 
     return (
         <>
@@ -107,7 +113,7 @@ function UserFormPage() {
                         <option value="" disabled>Select your level</option>
                         <option value="beginner">Beginner</option>
                         <option value="intermediate">Intermediate</option>
-                        <option value="advanced">Advanced</option>
+                        <option value="professional">Professional</option> {/* <- not "advanced" */}
                     </select>
                     <input type="file" name="images" accept="image/*" onChange={handleFileChange} />
                     <input name="password" value={formData.password} onChange={handleChange} placeholder="Password" type="password" required />

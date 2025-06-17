@@ -19,36 +19,50 @@ let getUser = (id) => new Promise((resolve, reject) => {
 });
 
 
-let updateUser = (userData) => new Promise(async (resolve, reject) => {
-    // bcyrpt hashes the password
-    // await waits till password is hashed
-    // 10 are salt rounds
-    // salt means the password gets added random data to "cover" the password and save that to the db. This makes sure the db password is hidden and that two poeple wont have the same hashed password
-    if (!userData.password) {
-        return reject(new Error("No password provided"));
-    }
-    userData.password = await bcrypt.hash(userData.password, 10);
+let updateUser = (id, userData) => new Promise(async (resolve, reject) => {
+    const db = require('../services/database').config;
 
-
-    let sql = "UPDATE user SET " +
-        "username =" + db.escape(userData.username) + //    escape means that the ode is gonna be safe and clean, eg. nobody could input sql into input flied to fuck with my database
-        ", email =" + db.escape(userData.email) +
-        ", password =" + db.escape(userData.password) +
-        ", profile_picture =" + db.escape(userData.profile_picture) +
-        ", bio =" + db.escape(userData.bio) +
-        ", favourite_yarn =" + db.escape(userData.favourite_yarn) +
-        ", crochet_level =" +db.escape(userData.crochet_level) +
-        " WHERE user_id = " + parseInt(userData.user_id);
-
-    console.log(sql);
-
-    db.query(sql, function (err, result, fields) {
-        if (err) {
-            reject(err)
+    try {
+        // Only hash if password is given
+        if (userData.password && userData.password !== '') {
+            userData.password = await bcrypt.hash(userData.password, 10);
         }
-        resolve(userData);
-    })
+
+        const sql = `UPDATE user SET 
+            username = ?, 
+            email = ?, 
+            password = ?, 
+            profile_picture = ?, 
+            bio = ?, 
+            favourite_yarn = ?, 
+            crochet_level = ?
+            WHERE user_id = ?`;
+
+        const values = [
+            userData.username,
+            userData.email,
+            userData.password,
+            userData.profile_picture,
+            userData.bio,
+            userData.favourite_yarn,
+            userData.crochet_level,
+            id
+        ];
+
+        db.query(sql, values, (err, result) => {
+            if (err) {
+                console.error('Update user error:', err);
+                return reject(err);
+            }
+            resolve(result);
+        });
+
+    } catch (err) {
+        reject(err);
+    }
 });
+
+
 
 let registerUser = (userData) => new Promise(async (resolve, reject) => {
     console.log(userData);
