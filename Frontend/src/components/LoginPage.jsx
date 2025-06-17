@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
 import { login } from "../services/apiService";
+import Header from "./Header.jsx";
 
 function LoginPage() {
     const [email, setEmail] = useState('user@email.com');
@@ -14,7 +15,7 @@ function LoginPage() {
         try {
             const data = await login(email, password);
             localStorage.setItem('token', data.token);
-            navigate('/users');
+            navigate('/user');
         } catch (error) {
             setError(error.message);
             console.error('Login error:', error);
@@ -23,6 +24,7 @@ function LoginPage() {
 
     return (
         <>
+            <Header />
             <header className="page-header">
                 <img src="/images/logo.png" alt="Logo" />
                 <h2>Welcome to my FWoC Project</h2>
@@ -56,6 +58,9 @@ function LoginPage() {
                         <button className="cute-button" type="submit">Login</button>
                     </form>
                 </div>
+                <h2> Sign Up </h2>
+                <p>Not with us yet sign up here</p>
+                <Link to="/register">Register here</Link>
             </div>
         </>
     );

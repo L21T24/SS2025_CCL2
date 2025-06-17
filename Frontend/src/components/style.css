@@ -1,0 +1,209 @@
+/* Reset margin and padding for root elements */
+body, html, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background: #F7F7F7;
+}
+
+h1{
+    font-size: 42px;
+    margin: 40px;
+    font-family: "Roboto";
+}
+
+p{
+    font-size: 32px;
+    margin: 40px;
+    font-family: "Roboto";
+    color: black;
+}
+
+/* Main header styling */
+.header {
+    font-family: "Roboto";
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 80px);  /* full width minus left+right inset */
+    margin: 40px;              /* inset effect */
+    box-sizing: border-box;
+    position: relative;        /* Not sticky */
+}
+
+.logo {
+    font-size: 64px;
+    font-weight: 500;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li {
+    display: inline;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: black;
+    border: 4px solid transparent;         /* Always 3px thick */
+    padding: calc(0.5rem - 1px) 1rem;      /* Compensate for visual 2px border */
+    font-size: 28px;
+
+    font-variation-settings: "wght" 400;   /* Visually look normal weight */
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    border-color: black;                  /* Set default border color (2px look) */
+    clip-path: inset(1px);                /* Visually clips the edge to fake thinner border */
+}
+
+.nav-list a:hover {
+    border-width: 4px;
+    clip-path: none;                       /* Reveal full border */
+}
+
+
+.footer {
+    background-color: #ff8c7a;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Roboto', sans-serif;
+}
+
+.footer-left {
+    margin-left: 223px;
+    display: flex;
+    gap: 4rem; /* controls space between the first two columns */
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-column a {
+    text-align: center;
+    margin-right: 223px;
+    text-decoration: none;
+    color: black;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #333;
+}
+
+
+.welcome-note{
+    margin-top: 120px;
+    background: #FFD47B;
+    width: 50%;
+    padding: 4rem 2rem;
+    border-radius: 0 300px 300px 0;
+}
+
+.welcome-note p {
+    padding-right: 40px;
+}
+
+.introduction {
+    margin-top: 160px;
+    background: #FFD47B;
+    display: flex;
+    justify-content: center; /* centers the paragraph block horizontally */
+}
+
+.introduction p {
+    width: 65%;
+    text-align: left; /* just to be explicit */
+}
+
+.introduction {
+    background: #FFD47B;
+    display: flex;
+    justify-content: center;
+    position: relative; /* important! enables absolute positioning inside */
+
+}
+
+.introduction p {
+    padding: 40px;
+    width: 70%;
+    text-align: left;
+    z-index: 1; /* keep text above the circles */
+}
+
+/* Circle base style */
+.left-circle,
+.right-circle {
+    position: absolute;
+    width: 250px;         /* or any size you want */
+    height: 250px;
+    background-color: #ff8c7a;
+    z-index: 0;           /* behind the text */
+}
+
+/* Specific positions */
+.left-circle {
+    bottom: 0;
+    left: 0;
+    border-radius: 0 100% 0 0 ;
+}
+
+.right-circle {
+    top: 0;
+    right: 0;
+    border-radius: 0 0 0 100%;
+}
+
+
+
+.rule1{
+
+    backgroun-color: green;
+}
+
+.rules {
+    display: flex;
+    justify-content: center;   /* center the row as a group */
+    gap: 3rem;                 /* space between the blocks */
+
+    flex-wrap: wrap;           /* allows wrapping on small screens */
+}
+
+.rules p{
+    font-size: 24px;
+    text-align: center;
+    margin: 0px;
+}
+
+.rule1, .rule2, .rule3 {
+    margin-top: 160px;
+    background-color: #ff8c7a;
+    padding: 2rem;
+    border-radius: 16px;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+}
+
+.rules img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+

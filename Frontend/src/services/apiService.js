@@ -2,12 +2,12 @@
 export const login = async (email, password) => {
     const response = await fetch('http://localhost:3000/login', {
         method: 'POST',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({ email, password }),
     });
-
     if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Login failed');
@@ -27,4 +27,128 @@ export const fetchPatterns = async () => {
     }
 
     return await response.json();
+};
+
+export const addUser = async (userData) => {
+    const response = await fetch('http://localhost:3000/users', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        const error = new Error(errorData.message || 'Failed to create user');
+        error.status = response.status;
+        throw error;
+    }
+
+    return await response.json(); // return newly created user
+};
+
+
+export const updateUser = async (id, userData, token) => {
+    console.log(id, userData, token, JSON.stringify(userData))
+    const userDataObject = {};
+    userData.forEach(function (value, key) {
+        userDataObject[key] = value;
+    })
+
+    const response = await fetch(`http://localhost:3000/user/${id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+           // Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to update user');
+    }
+
+    return await response.json();
+};
+
+
+export const getUserById = async (id, token) => {
+    const response = await fetch(`http://localhost:3000/user/${id}`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!response.ok) {
+        throw new Error('Failed to fetch user');
+    }
+    const user = await response.json();
+    return user;
+};
+
+
+export const addPattern = async (patternData) => {
+    const response = await fetch('http://localhost:3000/patterns/new', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(patternData),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        const error = new Error(errorData.message || 'Failed to create pattern');
+        error.status = response.status;
+        throw error;
+    }
+
+    return await response.json(); // return newly created user
+};
+
+
+export const updatePattern = async (id, patternData, token) => {
+    console.log(id, patternData, token, JSON.stringify(patternData))
+    const patternDataObject = {};
+    patternData.forEach(function (value, key) {
+        patternDataObject[key] = value;
+    })
+    console.log(patternDataObject);
+    const response = await fetch(`http://localhost:3000/patterns/${id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(patternDataObject),
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to update user');
+    }
+
+    return await response.json();
+};
+
+export const getPatternById = async (id, token) => {
+    const response = await fetch(`http://localhost:3000/patterns/${id}`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!response.ok) {
+        throw new Error('Failed to fetch user');
+    }
+    const user = await response.json();
+    return user;
 };

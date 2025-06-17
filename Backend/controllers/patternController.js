@@ -10,7 +10,7 @@ function getPatterns (req, res, next){
 
 function getPattern (req, res, next){
     patternModel.getPattern(req.params.id)
-        .then(pattern => res.json({pattern}))
+        .then(pattern => res.json(pattern))
         .catch(err => res.json(err))
 }
 
@@ -27,7 +27,7 @@ function newPattern(req, res, next) {
 }
 
 function updatePattern(req, res, next) {
-    const patternData = req.body.pattern; // matches your Postman body
+    const patternData = req.body; // matches your Postman body
     patternData.pattern_id = req.params.id; // sync with route param
 
     patternModel.updatePattern(patternData)

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom';
 import * as apiService from "../services/apiService";
+import Header from "./Header.jsx";
 
 function PatternsPage() {
     const [patterns, setPatterns] = useState([]);
@@ -44,6 +45,7 @@ function PatternsPage() {
 
     return (
         <>
+            <Header />
             <header className="page-header">
                 <img src="/images/logo.png" alt="Logo" />
                 <h2>Welcome to the Pattern Gallery</h2>

@@ -2,13 +2,14 @@ const userModel = require('../models/userModel.js');
 
 const jwt = require('jsonwebtoken');
 
+
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 
 function getUser(req, res, next) {
     // Call userModel to get one user by ID from the URL (req.params.id)
     userModel.getUser(req.params.id) // user id
         // If successful, render the 'user' view and sends the user data to it
-        .then(user => res.json({user}))
+        .then(user => res.json(user))
         .catch(err => {
             res.status(500);
             next(err); // hands it to middle ware?
@@ -49,7 +50,7 @@ function loginUser(req, res) {
             }, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
 
             res.cookie('accessToken', token, { httpOnly: true });
-            res.json({ message: 'Login successful', userId: user.user_id });
+            res.json({ message: 'Login successful', userId: user.user_id, token: token });
         })
         .catch(err => {
             console.error('Login error:', err.message);

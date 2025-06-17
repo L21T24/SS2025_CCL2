@@ -3,6 +3,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import HomePage from './components/HomePage.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import PatternPage from './components/PatternPage.jsx'
+import UserFormPage from './components/UserFormPage.jsx'
+import ProtectedRoute from "./components/ProtectedRoutes.jsx";
+import PatternsFormPage from './components/PatternsFormPage.jsx'
 
 function App() {
     return (
@@ -11,6 +14,29 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage/>} />
                 <Route path="/patterns" element={<PatternPage/>} />
+
+
+                {/* <Route path="/user/:id" element={
+                    <ProtectedRoute>
+                        <UserDetailPage/>
+                    </ProtectedRoute>
+                } /> */}
+
+                <Route path="/user/:id/edit" element={
+                    <ProtectedRoute> <UserFormPage /> </ProtectedRoute>
+                } />
+
+                <Route path="/register" element={
+                     <UserFormPage />
+                } />
+
+                <Route path="/newPattern" element={
+                    <ProtectedRoute> <PatternsFormPage /> </ProtectedRoute>
+                } />
+
+                <Route path="/pattern/:id/edit" element={
+                    <ProtectedRoute> <PatternsFormPage /> </ProtectedRoute>
+                } />
 
 
 

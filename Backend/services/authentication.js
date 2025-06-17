@@ -34,6 +34,7 @@ async function authenticateUser({ email, password }, res) {
 }
 
 function authenticateJWT(req, res, next) {
+    console.log(req.cookies);
     const token = req.cookies['accessToken'];
     if (!token) {
         console.error("Token not set");

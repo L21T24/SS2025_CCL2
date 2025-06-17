@@ -1,21 +1,26 @@
 // Import the Express framework
 const express = require("express");
 const app = express();
+const cookieParser = require("cookie-parser");
 const port = 3000;
+const cors = require('cors');
+
+const db = require('./services/database.js')
 
 // Load environment variables from .env file
 require("dotenv").config();
 
 // Enable Cross-Origin Resource Sharing (CORS)
-const cors = require('cors');
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:5180',
+    credentials: true,
+}));
+app.use(cookieParser());
 
 // Parse incoming JSON requests
 app.use(express.json());
 
 
-const cookieParser = require("cookie-parser");
-app.use(cookieParser());
 
 // Import your routers
 const indexRouter = require('./routes/index.js');
