@@ -113,20 +113,20 @@ export const addPattern = async (patternData) => {
     const response = await fetch('http://localhost:3000/patterns/new', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(patternData),
+        body: patternData, // ← this is now FormData
+        // ❌ don't set headers here
     });
 
     if (!response.ok) {
         const errorData = await response.json();
-        const error = new Error(errorData.message || 'Failed to create user');
+        const error = new Error(errorData.message || 'Failed to create pattern');
+        error.status = response.status;
         throw error;
     }
 
-    return await response.json(); // return newly created user
+    return await response.json();
 };
+
 
 
 export const updatePattern = async (id, patternData, token) => {

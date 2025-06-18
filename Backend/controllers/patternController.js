@@ -16,7 +16,16 @@ function getPattern (req, res, next){
 }
 
 function newPattern(req, res, next) {
-    patternModel.newPattern(req.body)
+    const patternData = req.body;
+
+    // Add uploaded image filename from multer (if any)
+    if (req.file) {
+        patternData.image = req.file.filename;
+    } else {
+        patternData.image = null; // Or a default value
+    }
+
+    patternModel.newPattern(patternData)
         .then(result => res.status(201).json({
             message: 'Pattern created',
             patternId: result.insertId
@@ -27,9 +36,15 @@ function newPattern(req, res, next) {
         });
 }
 
+
 function updatePattern(req, res, next) {
-    const patternData = req.body; // matches your Postman body
-    patternData.pattern_id = req.params.id; // sync with route param
+    const patternData = req.body;
+    patternData.pattern_id = req.params.id;
+
+    // Optional: If a new image was uploaded
+    if (req.file) {
+        patternData.image = req.file.filename;
+    }
 
     patternModel.updatePattern(patternData)
         .then(updated => res.status(200).json({ pattern: updated }))
@@ -38,6 +53,7 @@ function updatePattern(req, res, next) {
             res.status(500).json({ error: err.message });
         });
 }
+
 
 
 

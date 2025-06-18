@@ -1,8 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
-const upload = multer({
-    destination: 'uploads/' }); // saves files to /uploads folder
+const upload = require('../services/upload.js');
+
 
 const patternController = require('../controllers/patternController');
 const userController = require('../controllers/userController');
@@ -49,8 +48,9 @@ router.get('/logout', (req, res) => {
 
 
 
-router.post('/patterns/new' , patternController.newPattern)
-router.put('/patterns/:id', patternController.updatePattern)
+router.post('/patterns/new', upload.single('image'), patternController.newPattern);
+router.put('/patterns/:id', upload.single('image'), patternController.updatePattern);
+
 router.delete('/patterns/:id', patternController.deletePattern)
 router.put('/user/:id', upload.single('profile_picture'), userController.updateUser)
 router.delete('/user/:id', userController.deleteUser);

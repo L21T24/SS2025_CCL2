@@ -70,15 +70,13 @@ function PatternFormPage() {
         }
 
         try {
-            //const token = localStorage.getItem('token');
-            const response = await addPattern(formData);
-            console.log(form)
-            console.log(response)
+            const response = await addPattern(form); // ✅ USE `form` instead of `formData`
             console.log('Pattern added successfully:', response);
         } catch (error) {
             console.error('Error adding pattern:', error);
         }
     };
+
 
 
     return (
