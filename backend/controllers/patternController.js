@@ -16,6 +16,7 @@ function getPattern (req, res, next){
 }
 
 function newPattern(req, res, next) {
+    console.log('Uploaded file:', req.file); // 👀 Add this
     const patternData = req.body;
 
     // Add uploaded image filename from multer (if any)

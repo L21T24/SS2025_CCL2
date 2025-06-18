@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const upload = require('../services/upload.js');
+const upload = require('../services/upload');
 
 
 const patternController = require('../controllers/patternController');

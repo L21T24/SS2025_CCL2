@@ -38,7 +38,7 @@ function authenticateJWT(req, res, next) {
     const token = req.cookies['accessToken'];
     if (!token) {
         console.error("Token not set");
-        return res.status(401).send('Unauthorized');
+        return res.status(401).send('Authorizated');
 
     }
 
