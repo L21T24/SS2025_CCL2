@@ -1,22 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './style.css';
-import {  } from '../services/apiService';
 
 function Header() {
-    const [userId, setUserId] = useState(null);
+    const [user_id, setUserId] = useState(null);
 
     useEffect(() => {
-        const checkLogin = async () => {
-            try {
-                const user = await getCurrentUser();
-                setUserId(user.id);
-            } catch (err) {
-                setUserId(null);
-            }
-        };
-
-        checkLogin();
+        const storedUserId = localStorage.getItem('user_id');
+        if (storedUserId) {
+            setUserId(storedUserId);
+        } else {
+            setUserId(null);
+        }
     }, []);
 
     return (
@@ -27,8 +22,8 @@ function Header() {
                     <li><Link to="/patterns">Patterns</Link></li>
                     <li><Link to="/newPattern">Add Project</Link></li>
                     <li>
-                        <Link to={userId ? `/users/${userId}` : "/login"}>
-                            Profile
+                        <Link to={user_id ? `/user/${user_id}` : "/login"}>
+                            {user_id ? "Profile" : "Login"}
                         </Link>
                     </li>
                 </ul>

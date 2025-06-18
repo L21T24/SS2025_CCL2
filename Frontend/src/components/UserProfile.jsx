@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {getPatternsFromUser, getPublicUser} from '../services/apiService';
+import Header from "./Header.jsx";
 
 function UserProfilePage() {
     const { id } = useParams();
@@ -28,14 +29,33 @@ function UserProfilePage() {
     if (error) return <p>{error}</p>;
     if (!profileData) return <p>Loading...</p>;
 
+    const handleLogout = async () => {
+        try {
+            await fetch('http://localhost:3000/logout', {
+                credentials: 'include'
+            });
+
+            localStorage.removeItem('user_id');
+            window.location.href = '/'; // reload to trigger updated UI
+        } catch (error) {
+            console.error("Logout failed", error);
+        }
+    };
+
+
+
 
 
     return (
+        <>
+
+            <Header/>
+
         <div className="profile-section">
             <h2>{profileData.username}'s Profile</h2>
-            <p><strong>Bio:</strong> </p>
-            <p><strong>Favourite Yarn:</strong> </p>
-            <p><strong>Crochet Level:</strong> </p>
+            <p><strong>Bio:{profileData.bio}</strong> </p>
+            <p><strong>Favourite Yarn: {profileData.favourite_yarn}</strong> </p>
+            <p><strong>Crochet Level: {profileData.crochet_level}</strong> </p>
 
             <h3>Projects:</h3>
             <ul>
@@ -46,9 +66,16 @@ function UserProfilePage() {
                     </li>
                 ))}
 
+
+                    <button onClick={handleLogout}>Logout</button>
+
+
+
             </ul>
         </div>
+        </>
     );
+
 }
 
 export default UserProfilePage;
