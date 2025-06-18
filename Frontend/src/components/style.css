@@ -1,4 +1,7 @@
 /* Reset margin and padding for root elements */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 body, html, #root {
     margin: 0;
     padding: 0;
@@ -10,17 +13,18 @@ body, html, #root {
 h1{
     font-size: 42px;
     margin: 40px;
-    font-family: "Roboto";
+    font-family: "Roboto", sans-serif;
 }
 
 p{
-    font-size: 32px;
+    font-size: 24px;
     margin: 40px;
-    font-family: "Roboto";
+    font-family: "Roboto", sans-serif;
     color: black;
 }
 
 /* Main header styling */
+/* ------------------- */
 .header {
     font-family: "Roboto";
     display: flex;
@@ -35,7 +39,10 @@ p{
 .logo {
     font-size: 64px;
     font-weight: 500;
+    text-decoration: none; /* remove underline */
+    color: black;          /* ensure it's black */
 }
+
 
 .nav-list {
     list-style: none;
@@ -68,7 +75,8 @@ p{
     clip-path: none;                       /* Reveal full border */
 }
 
-
+/* Main footer styling */
+/* ------------------- */
 .footer {
     background-color: #ff8c7a;
     padding: 4rem 2rem;
@@ -102,11 +110,13 @@ p{
     color: #333;
 }
 
+/* Main Page styling */
+/* ------------------- */
 
 .welcome-note{
     margin-top: 120px;
     background: #FFD47B;
-    width: 50%;
+    width: 40%;
     padding: 4rem 2rem;
     border-radius: 0 300px 300px 0;
 }
@@ -299,19 +309,18 @@ form label {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 400px;
-    height: 400px;
+    width: 450px;
+    height: 300px;
     background-color: #FFD47B;
-    border-top-right-radius: 400px;
+    border-top-right-radius: 3000px;
     z-index: 0;
 }
 
 /* Sign Up text and button */
 .login-section h2:last-of-type {
     position: absolute;
-    left: 60px;
-    bottom: 120px;
-    font-size: 1.25rem;
+    left: 40px;
+    bottom: 160px;
     font-weight: bold;
     font-family: "Roboto", sans-serif;
     z-index: 1;
@@ -319,11 +328,11 @@ form label {
 
 .login-section p {
     position: absolute;
-    left: 60px;
-    bottom: 95px;
+    left: 40px;
+    bottom: 200px;
     font-weight: 600;
     font-family: "Roboto", sans-serif;
-    font-size: 1rem;
+
     z-index: 1;
     margin: 0;
 }
@@ -332,20 +341,29 @@ form label {
     position: absolute;
     left: 60px;
     bottom: 60px;
-    border: 1px solid black;
-    padding: 0.4rem 0.8rem;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    background-color: white;
+    display: block;
+    padding: calc(0.5rem - 1px) 1rem;
+    font-size: 21px;
     font-family: "Roboto", sans-serif;
-    transition: background-color 0.3s ease;
+    font-variation-settings: "wght" 400;
+    font-weight: 400;
+    color: black;
+    border: 4px solid black;
+    clip-path: inset(1px);
+    box-sizing: border-box;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    width: fit-content;
+    text-align: center;
+    text-decoration: none;
     z-index: 1;
 }
 
 .login-section a:hover {
-    background-color: #eee;
+    clip-path: none;
 }
+
 
 /* Improved horizontal alignment for label + input */
 .input-row {
@@ -369,160 +387,117 @@ form label {
     max-width: 600px;
 }
 
-/* ===== USER FORM PAGE STYLING (Sign Up & Edit) ===== */
-
-.signup-section {
+/* Add pattern Page */
+/* Full flex container for the input+image area */
+.form-content {
     display: flex;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 4rem;
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-}
-
-/* Left side: form fields */
-.form-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-/* Right side: profile picture + button */
-.photo-column {
-    flex: 0 0 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-}
-
-/* Shared label + input/textarea styling */
-.input-group {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-}
-
-.input-group label {
-    flex: 0 0 140px;
-    text-align: right;
-    font-family: "Roboto", sans-serif;
-    font-size: 1rem;
-}
-
-.input-group input,
-.input-group select,
-.input-group textarea {
-    flex: 1;
-    font-size: 1rem;
-    font-family: "Roboto", sans-serif;
-    font-variation-settings: "wght" 400;
-    font-weight: 400;
-    color: black;
-    border: 4px solid black;
-    clip-path: inset(1px);
-    box-sizing: border-box;
-    border-radius: 0;
-    padding: calc(0.5rem - 1px) 1rem;
-    width: 100%;
-    transition: background-color 0.2s ease;
-}
-
-/* Background behavior */
-.input-group input:placeholder-shown,
-.input-group textarea:placeholder-shown {
-    background-color: #ff9f9f;
-}
-
-.input-group input:not(:placeholder-shown),
-.input-group textarea:not(:placeholder-shown) {
-    background-color: transparent;
-}
-
-/* Larger area for textarea */
-.input-group textarea {
-    height: 150px;
-    resize: none;
-}
-
-/* File upload (unstyled input hidden) */
-.input-group input[type="file"] {
-    padding: 0;
-    border: none;
-    clip-path: none;
-    background: none;
-}
-
-/* Profile picture preview placeholder */
-.profile-picture-box {
-    width: 100%;
-    height: 300px;
-    background-color: #ff9f9f;
-    border: 4px solid black;
-    clip-path: inset(1px);
-    border-radius: 0;
-}
-
-/* Soft button – reuses cute-button styling */
-.soft-button {
-    margin-top: 1rem;
-    padding: calc(0.5rem - 1px) 1rem;
-    font-size: 1rem;
-    font-family: "Roboto", sans-serif;
-    font-variation-settings: "wght" 400;
-    font-weight: 400;
-    color: black;
-    background-color: white;
-    border: 4px solid black;
-    clip-path: inset(1px);
-    box-sizing: border-box;
-    cursor: pointer;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.soft-button:hover {
-    clip-path: none;
-    background-color: #eee;
-}
-
-
-/* ===== THANK YOU PAGE STYLING ===== */
-
-.thank-you-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 200px);
-    text-align: center;
-    font-family: "Roboto", sans-serif;
-    padding: 2rem;
-}
-
-.thank-you-section h2 {
-    font-size: 28px;
-    font-weight: bold;
+    gap: 2rem;
     margin-bottom: 2rem;
 }
 
-.thank-you-buttons {
+/* Left column: inputs */
+.form-left {
+    flex: 2;
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-.button-row {
+/* Right column: image */
+.form-right {
+    flex: 1;
     display: flex;
-    gap: 1rem;
     justify-content: center;
+    align-items: center;
 }
 
-/* Reuse soft-button styling (already defined) */
+/* Better-looking textarea */
+.styled-textarea {
+    padding: calc(0.5rem - 1px) 1rem;
+    font-size: 1rem;
+    font-family: "Roboto", sans-serif;
+    font-variation-settings: "wght" 400;
+    color: black;
+    border: 4px solid black;
+    clip-path: inset(1px);
+    box-sizing: border-box;
+    border-radius: 0;
+    width: 100%;
+    max-width: 400px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+    resize: vertical;
+}
+
+/* Optional: highlight if empty */
+.styled-textarea:placeholder-shown {
+    background-color: #ff9f9f;
+}
+
+/* Image upload box */
+.image-box {
+    width: 250px;
+    height: 250px;
+    border: 4px dashed black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Roboto", sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    background-color: #FFD47B;
+    cursor: pointer;
+    clip-path: inset(1px);
+    transition: all 0.2s ease;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Hover state */
+.image-box:hover {
+    clip-path: none;
+}
+
+/* Mobile: stack columns */
+@media (max-width: 768px) {
+    .form-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .form-left, .form-right {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .image-box {
+        width: 100%;
+    }
+}
+
+/* user page thingi */
+
+.styled-input {
+    padding: calc(0.5rem - 1px) 1rem;
+    font-size: 1rem;
+    font-family: "Roboto", sans-serif;
+    font-variation-settings: "wght" 400;
+    font-weight: 400;
+    color: black;
+    border: 4px solid black;
+    clip-path: inset(1px);
+    box-sizing: border-box;
+    border-radius: 0;
+    width: 100%;
+    max-width: 400px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.styled-input:placeholder-shown {
+    background-color: #ff9f9f;
+}
 

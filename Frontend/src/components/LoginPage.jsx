@@ -5,7 +5,7 @@ import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 
 function LoginPage() {
-    const [email, setEmail] = useState('user@email.com');
+    const [email, setEmail] = useState('admin@gmail.com');
     const [password, setPassword] = useState('1234');
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -18,7 +18,8 @@ function LoginPage() {
             localStorage.setItem('token', data.token);
             localStorage.setItem('user_id', data.userId);
             console.log(data);
-            navigate('/user');
+            navigate(`/users/${data.userId}`);
+
         } catch (error) {
             setError(error.message);
             console.error('Login error:', error);
@@ -58,10 +59,10 @@ function LoginPage() {
                         <button className="cute-button" type="submit">Log In</button>
                     </form>
                 </div>
-
-                <h2> Sign Up </h2>
-                <p>Not with us yet sign up here</p>
+                <div className="register">
+                <h2>Not with us yet? <br/> Register Here!</h2>
                 <Link to="/register">Register here</Link>
+                </div>
             </div>
 
             <Footer />

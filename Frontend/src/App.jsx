@@ -7,6 +7,7 @@ import UserFormPage from './components/UserFormPage.jsx'
 import ProtectedRoute from "./components/ProtectedRoutes.jsx";
 import PatternsFormPage from './components/PatternsFormPage.jsx'
 import ThankYouPage from "./components/ThankYouPage.jsx";
+import UserProfile from "./components/UserProfile.jsx";
 
 
 function App() {
@@ -18,12 +19,14 @@ function App() {
                 <Route path="/patterns" element={<PatternPage/>} />
                 <Route path="/thank-you" element={<ThankYouPage />} />
 
+                <Route path='/users/:id' element={<UserProfile />}  />
 
-                {/* <Route path="/user/:id" element={
+
+                <Route path="/user/:id" element={
                     <ProtectedRoute>
-                        <UserDetailPage/>
+                        <UserProfile />
                     </ProtectedRoute>
-                } /> */}
+                } />
 
                 <Route path="/user/:id/edit" element={
                     <ProtectedRoute> <UserFormPage /> </ProtectedRoute>

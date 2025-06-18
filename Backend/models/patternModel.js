@@ -90,7 +90,15 @@ let deletePattern = (patternId) => new Promise((resolve, reject) => {
 });
 
 
-
+let getPatternsFromUser = (id) => new Promise((resolve, reject) => {
+    db.query('SELECT * FROM pattern_projects WHERE user_id = ?', [id], (err, results) => {
+        if (err) {
+            reject(err); // Real DB error
+        } else {
+            resolve(results); // Return empty array if no results
+        }
+    });
+});
 
 
 
@@ -100,4 +108,5 @@ module.exports = {
     newPattern,
     updatePattern,
     deletePattern,
+    getPatternsFromUser
 };

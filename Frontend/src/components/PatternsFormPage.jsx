@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getPatternById, updatePattern, addPattern } from '../services/apiService';
+import Header from "./Header.jsx";
 
 
 function PatternFormPage() {
-    const { id } = useParams();
+    const {id} = useParams();
     const navigate = useNavigate();
     const isEdit = Boolean(id);
 
@@ -42,7 +43,7 @@ function PatternFormPage() {
     }, [id, navigate, isEdit]);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
+        const {name, value} = e.target;
         setFormData(prev => ({
             ...prev,
             [name]: value
@@ -56,7 +57,6 @@ function PatternFormPage() {
             image: file
         }));
     };
-
 
 
     const handleSubmit = async (e) => {
@@ -83,24 +83,76 @@ function PatternFormPage() {
 
     return (
         <>
+            <Header/>
 
             <div className="login-section">
-                <h2>{isEdit ? 'Edit Pattern' : 'Create Pattern'}</h2>
-                {error && <p style={{ color: 'red' }}>{error}</p>}
+                <div className="form-container">
+                    <h2>{isEdit ? 'Edit Pattern' : 'Create Pattern'}</h2>
+                    {error && <p style={{color: 'red'}}>{error}</p>}
 
-                <form onSubmit={handleSubmit}>
-                    <input type="text" name="title" value={formData.title} onChange={handleChange} required />
-                    <input type="text" name="description" value={formData.description} onChange={handleChange} />
-                    <input type="text" name="yarn_used" value={formData.yarn_used} onChange={handleChange} />
-                    <textarea name="pattern_text" value={formData.pattern_text} onChange={handleChange} />
-                    <input type="file" name="image" accept="image/*" onChange={handleFileChange} />
+                    <form onSubmit={handleSubmit} className="form-flex">
+                        <div className="form-content">
+                            <div className="form-left">
+                                <input
+                                    className="styled-input"
+                                    type="text"
+                                    name="title"
+                                    placeholder="Title"
+                                    value={formData.title}
+                                    onChange={handleChange}
+                                    required
+                                />
+                                <input
+                                    className="styled-input"
+                                    type="text"
+                                    name="description"
+                                    placeholder="Description"
+                                    value={formData.description}
+                                    onChange={handleChange}
+                                />
+                                <input
+                                    className="styled-input"
+                                    type="text"
+                                    name="yarn_used"
+                                    placeholder="Yarn Used"
+                                    value={formData.yarn_used}
+                                    onChange={handleChange}
+                                />
+                                <textarea
+                                    className="styled-textarea"
+                                    name="pattern_text"
+                                    placeholder="Pattern Instructions"
+                                    value={formData.pattern_text}
+                                    onChange={handleChange}
+                                    rows={6}
+                                />
+                            </div>
 
-                    <button className="soft-button" type="submit">{isEdit ? 'Update Pattern' : 'Create Pattern'}</button>
-                    <Link className="soft-button" to="/patterns">Back</Link>
-                </form>
+                            <div className="form-right">
+                                <label htmlFor="image-upload" className="image-box">
+                                    {formData.image ? formData.image.name : "Upload Image"}
+                                </label>
+                                <input
+                                    id="image-upload"
+                                    type="file"
+                                    name="image"
+                                    accept="image/*"
+                                    onChange={handleFileChange}
+                                    style={{display: 'none'}}
+                                />
+                            </div>
+                        </div>
+
+                        <button className="cute-button" type="submit">
+                            {isEdit ? 'Update Pattern' : 'Create Pattern'}
+                        </button>
+                        <Link className="cute-button" to="/patterns">Back</Link>
+                    </form>
+
+                </div>
             </div>
         </>
     );
-}
 
+}
 export default PatternFormPage;

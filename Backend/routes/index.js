@@ -34,19 +34,23 @@ router.post('/login', userController.loginUser); // assumes you made one
 
 router.get('/patterns/:id', patternController.getPattern)
 
+router.get('/user/:id', userController.getUser);
 
+router.get('/user/patterns/:id', patternController.getPatternsFromUser);
 
 
 
 router.use(authenticationService.authenticateJWT);
 
-router.get('/user/:id', userController.getUser);
+
 
 router.post('/patterns/new' , patternController.newPattern)
 router.put('/patterns/:id', patternController.updatePattern)
 router.delete('/patterns/:id', patternController.deletePattern)
 router.put('/user/:id', upload.single('profile_picture'), userController.updateUser)
 router.delete('/user/:id', userController.deleteUser);
+
+
 
 
 

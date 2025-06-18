@@ -95,108 +95,105 @@ function UserFormPage() {
     return (
         <>
             <Header />
-            <div className="signup-section">
-                <div className="form-column">
-                    <h2>{isEdit ? 'Edit User' : 'Sign Up'}</h2>
+
+            <div className="login-section">
+                <div className="form-container">
+                    <h1>{isEdit ? 'Edit User' : 'Sign Up'}</h1>
                     {error && <p style={{ color: 'red' }}>{error}</p>}
 
-                    <form onSubmit={handleSubmit}>
-                        <div className="input-group">
-                            <label htmlFor="username">Username</label>
-                            <input
-                                id="username"
-                                name="username"
-                                value={formData.username}
-                                onChange={handleChange}
-                                placeholder=" "
-                                required
-                            />
+                    <form onSubmit={handleSubmit} className="form-flex">
+                        <div className="form-content">
+                            <div className="form-left">
+                                <input
+                                    className="styled-input"
+                                    id="username"
+                                    name="username"
+                                    value={formData.username}
+                                    onChange={handleChange}
+                                    placeholder="Username"
+                                    required
+                                />
+
+                                <input
+                                    className="styled-input"
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    placeholder="E-Mail"
+                                    required
+                                />
+
+                                <input
+                                    className="styled-input"
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    placeholder="Password"
+                                    required
+                                />
+
+                                <input
+                                    className="styled-input"
+                                    id="favourite_yarn"
+                                    name="favourite_yarn"
+                                    value={formData.favourite_yarn}
+                                    onChange={handleChange}
+                                    placeholder="Favourite Yarn"
+                                />
+
+                                <select
+                                    className="styled-input"
+                                    id="crochet_level"
+                                    name="crochet_level"
+                                    value={formData.crochet_level}
+                                    onChange={handleChange}
+                                    required
+                                >
+                                    <option value="" disabled>Select your level</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="professional">Professional</option>
+                                </select>
+
+                                <textarea
+                                    className="styled-textarea"
+                                    id="bio"
+                                    name="bio"
+                                    value={formData.bio}
+                                    onChange={handleChange}
+                                    placeholder="Bio"
+                                    rows={6}
+                                />
+                            </div>
+
+                            <div className="form-right">
+                                <label htmlFor="profile_picture" className="image-box">
+                                    {formData.profile_picture?.name || 'Upload Profile Picture'}
+                                </label>
+                                <input
+                                    id="profile_picture"
+                                    type="file"
+                                    name="profile_picture"
+                                    accept="image/*"
+                                    onChange={handleFileChange}
+                                    style={{ display: 'none' }}
+                                />
+                            </div>
                         </div>
 
-                        <div className="input-group">
-                            <label htmlFor="email">E-Mail</label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                placeholder=" "
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <label htmlFor="password">Password</label>
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                placeholder=" "
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <label htmlFor="favourite_yarn">Favourite yarn</label>
-                            <input
-                                id="favourite_yarn"
-                                name="favourite_yarn"
-                                value={formData.favourite_yarn}
-                                onChange={handleChange}
-                                placeholder=" "
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <label htmlFor="crochet_level">Crochet Level</label>
-                            <select
-                                id="crochet_level"
-                                name="crochet_level"
-                                value={formData.crochet_level}
-                                onChange={handleChange}
-                                required
-                            >
-                                <option value="" disabled>Select your level</option>
-                                <option value="beginner">Beginner</option>
-                                <option value="intermediate">Intermediate</option>
-                                <option value="professional">Professional</option>
-                            </select>
-                        </div>
-
-                        <div className="input-group">
-                            <label htmlFor="bio">Bio</label>
-                            <textarea
-                                id="bio"
-                                name="bio"
-                                value={formData.bio}
-                                onChange={handleChange}
-                                placeholder=" "
-                            />
-                        </div>
+                        <button className="cute-button" type="submit">
+                            {isEdit ? 'Update User' : 'Sign Up'}
+                        </button>
                     </form>
-                </div>
-
-                <div className="photo-column">
-                    <label htmlFor="profile_picture">Profile Picture</label>
-                    <div className="profile-picture-box"></div>
-                    <input
-                        type="file"
-                        name="images"
-                        id="profile_picture"
-                        accept="image/*"
-                        onChange={handleFileChange}
-                    />
-                    <button className="soft-button" type="submit" onClick={handleSubmit}>
-                        {isEdit ? 'Update User' : 'Sign Up'}
-                    </button>
-                    <Link className="soft-button" to="/users">Back</Link>
                 </div>
             </div>
         </>
     );
+
 }
 
 export default UserFormPage;

@@ -1,4 +1,5 @@
 const patternModel = require("../models/patternModel.js");
+const userModel = require("../models/userModel");
 //const {deletePattern} = require("../models/patternModel");
 
 function getPatterns (req, res, next){
@@ -46,11 +47,24 @@ function deletePattern (req, res, next) {
         .catch(err => res.sendStatus(500))
 }
 
+function getPatternsFromUser(req, res, next) {
+
+    // Call userModel to get one user by ID from the URL (req.params.id)
+    patternModel.getPatternsFromUser(req.params.id) // user id
+        // If successful, render the 'user' view and sends the user data to it
+        .then(user => res.json(user))
+        .catch(err => {
+            res.status(500);
+            next(err); // hands it to middle ware?
+        });
+}
+
 module.exports = {
     getPatterns,
     getPattern,
     newPattern,
     updatePattern,
     deletePattern,
+    getPatternsFromUser,
 
 }

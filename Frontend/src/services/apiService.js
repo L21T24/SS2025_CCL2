@@ -63,6 +63,19 @@ export const updateUser = async (id, formData) => {
     return await response.json();
 };
 
+export const getPublicUser = async (id) => {
+    const response = await fetch(`http://localhost:3000/user/${id}`, {
+        method: 'GET',
+        credentials: 'include',
+    });
+    if (!response.ok) {
+        throw new Error('Failed to fetch user');
+    }
+    const user = await response.json();
+    return user;
+};
+
+
 
 export const getUserById = async (id, token) => {
     const response = await fetch(`http://localhost:3000/user/${id}`, {
@@ -78,6 +91,22 @@ export const getUserById = async (id, token) => {
     const user = await response.json();
     return user;
 };
+
+export const getPatternsFromUser = async (id, token) => {
+    const response = await fetch(`http://localhost:3000/user/patterns/${id}`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!response.ok) {
+        throw new Error('Failed to fetch user');
+    }
+    const user = await response.json();
+    return user;
+};
+
 
 
 export const addPattern = async (patternData) => {
