@@ -3,7 +3,6 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getUserById, updateUser, addUser } from '../services/apiService';
 import Header from "./Header.jsx";
 
-
 function UserFormPage() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -24,19 +23,17 @@ function UserFormPage() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-
-        // If editing, fetch user data
         if (isEdit) {
             const fetchUser = async () => {
                 try {
                     const token = localStorage.getItem('token');
-                    const user = await getUserById(id); // took token out
+                    const user = await getUserById(id);
                     console.log(user);
                     setFormData({
                         username: user.username || '',
                         email: user.email || '',
                         password: '',
-                        profile_picture: null, // reset, do not carry over BLOB
+                        profile_picture: null,
                         bio: user.bio || '',
                         favourite_yarn: user.favourite_yarn || '',
                         crochet_level: user.crochet_level || '',
@@ -95,32 +92,108 @@ function UserFormPage() {
         }
     };
 
-
-
     return (
         <>
             <Header />
-            <div className="login-section">
-                <h2>{isEdit ? 'Edit User' : 'Create New User'}</h2>
-                {error && <p style={{ color: 'red' }}>{error}</p>}
+            <div className="signup-section">
+                <div className="form-column">
+                    <h2>{isEdit ? 'Edit User' : 'Sign Up'}</h2>
+                    {error && <p style={{ color: 'red' }}>{error}</p>}
 
-                <form onSubmit={handleSubmit}>
-                    <input name="username" value={formData.username} onChange={handleChange} placeholder="Name" required />
-                    <input name="email" value={formData.email} onChange={handleChange} placeholder="Email" type="email" required />
-                    <input name="bio" value={formData.bio} onChange={handleChange} placeholder="Bio" />
-                    <input name="favourite_yarn" value={formData.favourite_yarn} onChange={handleChange} placeholder="Favourite Yarn" />
-                    <select name="crochet_level" value={formData.crochet_level} onChange={handleChange} required>
-                        <option value="" disabled>Select your level</option>
-                        <option value="beginner">Beginner</option>
-                        <option value="intermediate">Intermediate</option>
-                        <option value="professional">Professional</option> {/* <- not "advanced" */}
-                    </select>
-                    <input type="file" name="images" accept="image/*" onChange={handleFileChange} />
-                    <input name="password" value={formData.password} onChange={handleChange} placeholder="Password" type="password" required />
+                    <form onSubmit={handleSubmit}>
+                        <div className="input-group">
+                            <label htmlFor="username">Username</label>
+                            <input
+                                id="username"
+                                name="username"
+                                value={formData.username}
+                                onChange={handleChange}
+                                placeholder=" "
+                                required
+                            />
+                        </div>
 
-                    <button className="soft-button" type="submit">{isEdit ? 'Update User' : 'Create User'}</button>
+                        <div className="input-group">
+                            <label htmlFor="email">E-Mail</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                placeholder=" "
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="password">Password</label>
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                placeholder=" "
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="favourite_yarn">Favourite yarn</label>
+                            <input
+                                id="favourite_yarn"
+                                name="favourite_yarn"
+                                value={formData.favourite_yarn}
+                                onChange={handleChange}
+                                placeholder=" "
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="crochet_level">Crochet Level</label>
+                            <select
+                                id="crochet_level"
+                                name="crochet_level"
+                                value={formData.crochet_level}
+                                onChange={handleChange}
+                                required
+                            >
+                                <option value="" disabled>Select your level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="professional">Professional</option>
+                            </select>
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="bio">Bio</label>
+                            <textarea
+                                id="bio"
+                                name="bio"
+                                value={formData.bio}
+                                onChange={handleChange}
+                                placeholder=" "
+                            />
+                        </div>
+                    </form>
+                </div>
+
+                <div className="photo-column">
+                    <label htmlFor="profile_picture">Profile Picture</label>
+                    <div className="profile-picture-box"></div>
+                    <input
+                        type="file"
+                        name="images"
+                        id="profile_picture"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                    />
+                    <button className="soft-button" type="submit" onClick={handleSubmit}>
+                        {isEdit ? 'Update User' : 'Sign Up'}
+                    </button>
                     <Link className="soft-button" to="/users">Back</Link>
-                </form>
+                </div>
             </div>
         </>
     );

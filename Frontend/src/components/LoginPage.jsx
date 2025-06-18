@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import {Link, useNavigate} from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { login } from "../services/apiService";
 import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
 
 function LoginPage() {
     const [email, setEmail] = useState('user@email.com');
@@ -16,7 +17,7 @@ function LoginPage() {
             const data = await login(email, password);
             localStorage.setItem('token', data.token);
             localStorage.setItem('user_id', data.userId);
-            console.log(data)
+            console.log(data);
             navigate('/user');
         } catch (error) {
             setError(error.message);
@@ -27,43 +28,43 @@ function LoginPage() {
     return (
         <>
             <Header />
-            <header className="page-header">
-                <img src="/images/logo.png" alt="Logo" />
-                <h2>Welcome to my FWoC Project</h2>
-            </header>
 
             <div className="login-section">
                 <div>
-                    <h2>Login</h2>
                     {error && <p style={{ color: 'red' }}>{error}</p>}
                     <form onSubmit={handleLogin}>
-                        <div>
-                            <label htmlFor="email">Email:</label>
+                        <div className="input-row">
+                            <label htmlFor="email">Username / E-Mail</label>
                             <input
                                 type="email"
                                 id="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
+                                placeholder=" " // 👈 necessary for CSS to detect emptiness
                             />
                         </div>
-                        <div>
-                            <label htmlFor="password">Password:</label>
+                        <div className="input-row">
+                            <label htmlFor="password">Password</label>
                             <input
                                 type="password"
                                 id="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
+                                placeholder=" "
                             />
                         </div>
-                        <button className="cute-button" type="submit">Login</button>
+                        <button className="cute-button" type="submit">Log In</button>
                     </form>
                 </div>
+
                 <h2> Sign Up </h2>
                 <p>Not with us yet sign up here</p>
                 <Link to="/register">Register here</Link>
             </div>
+
+            <Footer />
         </>
     );
 }
