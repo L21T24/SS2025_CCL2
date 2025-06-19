@@ -85,7 +85,7 @@ function UserFormPage() {
                 alert('User created!');
             }
 
-            navigate('/users');
+            navigate('/thankyou');
         } catch (err) {
             console.error(err);
             alert('Something went wrong.');
@@ -170,7 +170,7 @@ function UserFormPage() {
                                 />
                             </div>
 
-                            <div className="form-right">
+                            {/*<div className="form-right">
                                 <label htmlFor="profile_picture" className="image-box">
                                     {formData.profile_picture?.name || 'Upload Profile Picture'}
                                 </label>
@@ -182,13 +182,17 @@ function UserFormPage() {
                                     onChange={handleFileChange}
                                     style={{ display: 'none' }}
                                 />
-                            </div>
+                            </div>*/}
                         </div>
 
                         <button className="cute-button" type="submit">
                             {isEdit ? 'Update User' : 'Sign Up'}
                         </button>
                     </form>
+                    <div className="register">
+                        <h2>Already with us? <br/> </h2>
+                        <Link to="/login">Login</Link>
+                    </div>
                 </div>
             </div>
         </>

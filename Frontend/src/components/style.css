@@ -2,12 +2,16 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+
+
 body, html, #root {
     margin: 0;
     padding: 0;
     height: 100%;
     width: 100%;
-    background: #F7F7F7;
+    background-color: #F7F7F7 !important;
+    /*font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;*/
+    color: #000;
 }
 
 h1{
@@ -18,7 +22,7 @@ h1{
 
 p{
     font-size: 24px;
-    margin: 40px;
+    /*margin: 40px;*/
     font-family: "Roboto", sans-serif;
     color: black;
 }
@@ -78,11 +82,12 @@ p{
 /* Main footer styling */
 /* ------------------- */
 .footer {
-    background-color: #ff8c7a;
+    background-color: #FF9384;
     padding: 4rem 2rem;
     display: flex;
     justify-content: space-between;
     font-family: 'Roboto', sans-serif;
+    margin-top: 160px;
 }
 
 .footer-left {
@@ -113,44 +118,80 @@ p{
 /* Main Page styling */
 /* ------------------- */
 
+
+.homepage-top-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 18rem;
+}
+
+/* Already provided, just keep it */
 .welcome-note{
     margin-top: 120px;
     background: #FFD47B;
-    width: 40%;
+    width: 45%;
     padding: 4rem 2rem;
     border-radius: 0 300px 300px 0;
 }
 
 .welcome-note p {
     padding-right: 40px;
+    margin: 40px;
 }
+
+
+
+.homepage-pattern-preview {
+    width: 500px;
+    height: 500px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+    border: 20px solid #FFA68E; /* coral border like in your screenshot */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    overflow: hidden;
+}
+
+.project-image {
+    width: 500px;
+    height: 500px;
+    object-fit: cover; /* This is key to crop while maintaining the square */
+    border-radius: 0;
+}
+
+
+.pattern-info {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
 
 .introduction {
     margin-top: 160px;
     background: #FFD47B;
     display: flex;
-    justify-content: center; /* centers the paragraph block horizontally */
-}
-
-.introduction p {
-    width: 65%;
-    text-align: left; /* just to be explicit */
-}
-
-.introduction {
-    background: #FFD47B;
-    display: flex;
     justify-content: center;
-    position: relative; /* important! enables absolute positioning inside */
-
+    position: relative;
+    padding: 40px 0; /* top/bottom padding to give breathing room */
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .introduction p {
-    padding: 40px;
     width: 70%;
-    text-align: left;
-    z-index: 1; /* keep text above the circles */
+    text-align: justify;
+    padding: 20px 40px 20px 40px;
+    margin: 0;
+    z-index: 1;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    box-sizing: border-box;
 }
+
 
 /* Circle base style */
 .left-circle,
@@ -177,26 +218,30 @@ p{
 
 
 
-.rule1{
-    backgroun-color: green;
-}
 
 .rules {
     display: flex;
     justify-content: center;   /* center the row as a group */
     gap: 3rem;                 /* space between the blocks */
-    flex-wrap: wrap;           /* allows wrapping on small screens */
+    flex-wrap: wrap;
+    margin-bottom: 40px;/* allows wrapping on small screens */
 }
 
 .rules p{
-    font-size: 24px;
+    font-size: 21px;
     text-align: center;
     margin: 0px;
 }
 
+h3{
+    font-family: "Roboto", sans-serif;
+    text-align: center;
+    font-size: 24px;
+}
+
 .rule1, .rule2, .rule3 {
     margin-top: 160px;
-    background-color: #ff8c7a;
+    background-color: #FFD47B;
     padding: 2rem;
     border-radius: 16px;
     width: 300px;
@@ -400,11 +445,14 @@ form label {
 
 /* Left column: inputs */
 .form-left {
-    flex: 2;
+    flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;     /* horizontal centering */
+    justify-content: center; /* vertical centering */
     gap: 1rem;
 }
+
 
 /* Right column: image */
 .form-right {
@@ -507,15 +555,9 @@ form label {
     box-sizing: border-box;
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-    background-color: #f5f5dc;
-    color: #000;
-}
-
 .app {
     min-height: 100vh;
-    background-color: #f5f5dc;
+
 }
 
 /* Header Styles */
@@ -603,7 +645,7 @@ body {
 
 .project-card {
     aspect-ratio: 1;
-    border-radius: 0.5rem;
+    border-radius: 0rem;
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -687,3 +729,287 @@ body {
         font-size: 0.7rem;
     }
 }
+
+
+.rulebook-page {
+    padding: 3rem 2rem;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+}
+
+.rulebook-page h2 {
+    font-size: 24px;
+    margin-bottom: 3rem;
+    line-height: 1.5;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.rule-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.rule-text h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.rule-text p {
+    font-size: 21px;
+    margin: 0.5rem 0 0;
+    line-height: 1.6;
+}
+
+
+
+.rule-heading {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.rulelink {
+    color: black;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.rulelink:hover {
+    color: #ff8c7a;
+    text-decoration-thickness: 2px;
+}
+
+
+.thank-you-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6rem;
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+}
+
+.thank-you-section h2 {
+    font-size: 28px;
+    margin-bottom: 3rem;
+}
+
+.thank-you-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.button-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Shared style for all buttons/links */
+.soft-button {
+    border: 2px solid black;
+    padding: 0.5rem 1.2rem;
+    font-size: 20px;
+    text-decoration: none;
+    color: black;
+    font-family: inherit;
+    background-color: white;
+    transition: background-color 0.2s ease, color 0.2s ease, border-width 0.2s ease;
+}
+
+.soft-button:hover {
+    background-color: #FFD47B;
+    color: black;
+    border-width: 3px;
+}
+
+.single-pattern-page {
+    padding: 4rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.single-pattern-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4rem;
+}
+
+.single-pattern-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 300px;
+}
+
+.single-pattern-image {
+    width: 100%;
+    max-width: 300px;
+    border: 20px solid #ff8c7a;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+}
+
+.single-pattern-label {
+    font-size: 16px;
+    margin-top: 0.5rem;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    align-self: flex-start;
+}
+
+.single-pattern-field {
+    border: 2px solid black;
+    padding: 0.5rem 1rem; /* vertical | horizontal padding */
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+
+}
+
+
+.single-pattern-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+}
+
+.single-pattern-title {
+    border-bottom: 2px solid black;
+    padding-bottom: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: 24px;
+}
+
+.single-pattern-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.single-pattern-back {
+    margin-top: 2rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid black;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.single-pattern-back:hover {
+    background-color: #FFD47B;
+}
+
+
+.user-readonly-page {
+    padding: 4rem;
+    font-family: 'Roboto', sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.user-readonly-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.edit-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.user-readonly-form {
+    margin-bottom: 3rem;
+}
+
+.readonly-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.readonly-field {
+    font-size: 16px;
+    padding: 0.5rem 1rem;
+    border: 2px solid black;
+    box-sizing: border-box;
+    min-height: 1.5rem;
+    width: 100%;
+}
+
+.bio-block {
+    min-height: 5rem;
+    white-space: pre-wrap;
+}
+
+
+.user-readonly-projects h3 {
+    font-size: 22px;
+    margin-bottom: 0.5rem;
+}
+
+.user-readonly-projects hr {
+    border: none;
+    border-bottom: 2px solid #444;
+    margin-bottom: 2rem;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-thumbnail {
+    display: block;
+    border: 4px solid #FFA68E;
+    background-color: #fff;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.project-thumbnail:hover {
+    transform: scale(1.03);
+}
+
+.project-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e2e2e2;
+}
+
+
+
+
+
+
+

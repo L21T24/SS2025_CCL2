@@ -32,6 +32,7 @@ function LoginPage() {
 
             <div className="login-section">
                 <div>
+                    <h1>Login</h1>
                     {error && <p style={{ color: 'red' }}>{error}</p>}
                     <form onSubmit={handleLogin}>
                         <div className="input-row">

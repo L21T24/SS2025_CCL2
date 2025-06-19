@@ -1,38 +1,111 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
-
-
+import * as apiService from "../services/apiService";
+import './style.css';
 
 function HomePage() {
+    const [patterns, setPatterns] = useState([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        const fetchPatterns = async () => {
+            try {
+                const data = await apiService.fetchPatterns();
+
+                // Only keep patterns with ID 33 or 34
+                const filtered = data.filter(p => p.project_id === 33 || p.project_id === 34);
+                setPatterns(filtered);
+            } catch (err) {
+                console.error("Error fetching patterns:", err);
+            }
+        };
+
+        fetchPatterns();
+    }, []);
+
+    useEffect(() => {
+        if (patterns.length < 2) return; // no need to rotate
+
+        const interval = setInterval(() => {
+            setCurrentIndex(prev => (prev + 1) % patterns.length);
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, [patterns]);
+
+    const currentPattern = patterns[currentIndex];
+
     return (
         <>
             <Header />
-            <div className="welcome-note">
-            <h1>Welcome To HookedOnIt!</h1>
-            <p>A cozy space where creativity meets community. Share your crochet masterpieces, discover new patterns, and get inspired by makers from around the world.</p>
+
+            <div className="homepage-top-section">
+                <div className="welcome-note">
+                    <h1>Welcome To HookedOnIt!</h1>
+                    <p>A cozy space where creativity meets community. Share your crochet masterpieces, discover new patterns, and get inspired by makers from around the world.</p>
+                </div>
+
+                {currentPattern && (
+                    <div className="homepage-pattern-preview">
+                        <Link to={`/patterns/${currentPattern.project_id}`}>
+                            <div className="pattern-card">
+                                {currentPattern.image ? (
+                                    <img
+                                        src={`http://localhost:3000/uploads/${currentPattern.image}`}
+                                        alt={currentPattern.title}
+                                        className="project-image"
+                                    />
+                                ) : (
+                                    <div className="project-placeholder" />
+                                )}
+                            </div>
+                        </Link>
+                    </div>
+                )}
             </div>
+
 
             <div className="introduction">
                 <div className="left-circle"></div>
-                <p>In a world that moves fast, we’re all about slowing down — taking things stitch by stitch, loop by loop. This site is a little corner of the internet where creativity gets to breathe. Where old traditions meet fresh ideas. Whether you're just getting started or you've been crocheting for years, you're welcome here. HookedOnIt is made by makers, for makers. So grab your favorite hook, get comfy, and let’s get hooked — together.</p>
+                <p>
+                    In a world that moves faster every day, we believe in slowing down taking things one stitch at a time.
+                    <strong> HookedOnIt</strong> is a space to breathe, to create, and to connect with something real.
+                    Here, old traditions meet new ideas, and every loop tells a story.
+                    Whether you’re just picking up your first hook or you’ve been crocheting for years, you belong here.
+                    This is a place made by makers, for makers.
+                    So settle in, get comfy, and let’s get hooked together.
+                </p>
+
                 <div className="right-circle"></div>
             </div>
 
             <div className="rules">
                 <div className="rule1">
-                    <img src="../src/assets/placeholder.png"/>
-                    <p> <strong> Be Kind and Respectful </strong> <br/> every member with kindness. Encouragement and constructive feedback make this space better for everyone.</p>
+                    <img src="../src/assets/Rule1.png" />
+                    <h3><strong>Be Kind and Respectful</strong></h3>
+                    <p> Treat every member with kindness.</p>
                 </div>
                 <div className="rule2">
-                    <img src="../src/assets/placeholder.png"/>
-                    <p> <strong> Credit Where It’s Due </strong> <br/> Always credit original creators when sharing or adapting patterns. We grow stronger by lifting each other up. </p> </div>
+                    <img src="../src/assets/Rule2.png" />
+                    <h3><strong>Credit Where It’s Due</strong><br /></h3>
+                    <p>Always credit original creators when sharing or adapting patterns.</p>
+                </div>
                 <div className="rule3">
-                    <img src="../src/assets/placeholder.png"/>
-                    <p><strong>Share Authentically </strong> <br/> Post your own work and be proud of your progress — whether you’re a beginner or a seasoned pro, every stitch tells a story.</p></div>
+                    <img src="../src/assets/Rule3.png" />
+                    <h3><strong>Stay Positive and Supportive</strong><br /></h3>
+                    <p>Celebrate creativity!</p>
+                </div>
             </div>
-            <p> Find all rules and guidlelines here </p>
+
+            <h3 className="rule-heading">
+                <Link to="/rulebook" className="rulelink">
+                    Find all rules and guidelines here
+                </Link>
+            </h3>
+
+
 
             <Footer />
         </>

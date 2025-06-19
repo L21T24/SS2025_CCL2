@@ -46,7 +46,7 @@ function PatternsPage() {
     return (
         <div className="app">
             {/* Header */}
-            <Header/>
+            <Header />
 
             {/* Main Content */}
             <main className="main-content">
@@ -70,21 +70,23 @@ function PatternsPage() {
                 {/* Fetched Patterns Grid */}
                 <div className="projects-grid">
                     {patterns.map((pattern) => (
-                        <div key={pattern.project_id} className="project-card">
-                            {pattern.image ? (
-                                <img
-                                    src={`http://localhost:3000/uploads/${pattern.image}`}
-                                    alt={pattern.title}
-                                    className="project-image"
-                                />
-                            ) : (
-                                <div className="project-placeholder" />
-                            )}
-                            <div className="project-info">
-                                <strong>{pattern.title}</strong><br />
-                                <span>{pattern.description}</span>
+                        <Link to={`/patterns/${pattern.project_id}`} key={pattern.project_id} className="project-card-link">
+                            <div className="project-card">
+                                {pattern.image ? (
+                                    <img
+                                        src={`http://localhost:3000/uploads/${pattern.image}`}
+                                        alt={pattern.title}
+                                        className="project-image"
+                                    />
+                                ) : (
+                                    <div className="project-placeholder" />
+                                )}
+                                <div className="project-info">
+                                    <strong>{pattern.title}</strong><br />
+                                    <span>{pattern.description}</span>
+                                </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </main>

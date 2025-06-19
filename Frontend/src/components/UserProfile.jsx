@@ -48,32 +48,53 @@ function UserProfilePage() {
 
     return (
         <>
+            <Header />
 
-            <Header/>
+            <main className="user-readonly-page">
+                <section className="user-readonly-form">
+                    <div className="user-readonly-header">
+                        <h2>{profileData.username}</h2>
+                        <span role="img" aria-label="edit" className="edit-icon"></span>
+                    </div>
 
-        <div className="profile-section">
-            <h2>{profileData.username}'s Profile</h2>
-            <p><strong>Bio:{profileData.bio}</strong> </p>
-            <p><strong>Favourite Yarn: {profileData.favourite_yarn}</strong> </p>
-            <p><strong>Crochet Level: {profileData.crochet_level}</strong> </p>
+                    <div className="readonly-grid">
+                        <label>Favourite yarn</label>
+                        <div className="readonly-field">{profileData.favourite_yarn}</div>
 
-            <h3>Projects:</h3>
-            <ul>
-                 {patterns.length === 0 && <li>No patterns yet.</li>}
-                {patterns.map((pattern) => (
-                    <li key={pattern.project_id}>
-                        <Link to={`/patterns/${pattern.project_id}`}>{pattern.title}</Link>
-                    </li>
-                ))}
+                        <label>Crochet Level</label>
+                        <div className="readonly-field">{profileData.crochet_level}</div>
 
+                        <label>Bio</label>
+                        <div className="readonly-field bio-block">{profileData.bio}</div>
+                    </div>
+                </section>
 
-                    <button onClick={handleLogout}>Logout</button>
-
-
-
-            </ul>
-        </div>
+                <section className="user-readonly-projects">
+                    <h3>Projects</h3>
+                    <hr />
+                    <div className="project-gallery">
+                        {patterns.length === 0 && <p>No patterns yet.</p>}
+                        {patterns.map((pattern) => (
+                            <Link
+                                to={`/patterns/${pattern.project_id}`}
+                                key={pattern.project_id}
+                                className="project-thumbnail"
+                            >
+                                {pattern.image ? (
+                                    <img
+                                        src={`http://localhost:3000/uploads/${pattern.image}`}
+                                        alt={pattern.title}
+                                    />
+                                ) : (
+                                    <div className="project-placeholder" />
+                                )}
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            </main>
         </>
+
     );
 
 }

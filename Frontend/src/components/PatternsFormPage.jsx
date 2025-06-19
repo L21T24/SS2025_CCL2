@@ -70,10 +70,17 @@ function PatternFormPage() {
         }
 
         try {
-            const response = await addPattern(form); // ✅ USE `form` instead of `formData`
+            const response = await addPattern(form); // assumes response contains the new pattern's ID
             console.log('Pattern added successfully:', response);
+
+            // Show success message
+            const confirmed = window.alert("Pattern created successfully!");
+
+            // Redirect to detail page
+            navigate(`/patterns/${response.project_id}`);
         } catch (error) {
             console.error('Error adding pattern:', error);
+            alert("Failed to create pattern.");
         }
     };
 
