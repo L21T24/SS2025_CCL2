@@ -4,6 +4,9 @@ import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import * as apiService from "../services/apiService";
 import './style.css';
+import Rule1 from '../assets/Rule1.png';
+import Rule2 from '../assets/Rule2.png';
+import Rule3 from '../assets/Rule3.png';
 
 function HomePage() {
     const [patterns, setPatterns] = useState([]);
@@ -53,7 +56,7 @@ function HomePage() {
                             <div className="pattern-card">
                                 {currentPattern.image ? (
                                     <img
-                                        src={`http://localhost:3000/uploads/${currentPattern.image}`}
+                                        src={`https://cc241025-10775.node.fhstp.cc/uploads/${currentPattern.image}`}
                                         alt={currentPattern.title}
                                         className="project-image"
                                     />
@@ -83,17 +86,17 @@ function HomePage() {
 
             <div className="rules">
                 <div className="rule1">
-                    <img src="../src/assets/Rule1.png" />
+                    <img src={Rule1} alt="Rule1" />
                     <h3><strong>Be Kind and Respectful</strong></h3>
                     <p> Treat every member with kindness.</p>
                 </div>
                 <div className="rule2">
-                    <img src="../src/assets/Rule2.png" />
+                    <img src={Rule2} alt="Rule2" />
                     <h3><strong>Credit Where It’s Due</strong><br /></h3>
                     <p>Always credit original creators when sharing or adapting patterns.</p>
                 </div>
                 <div className="rule3">
-                    <img src="../src/assets/Rule3.png" />
+                    <img src={Rule3} alt="Rule3" />
                     <h3><strong>Stay Positive and Supportive</strong><br /></h3>
                     <p>Celebrate creativity!</p>
                 </div>

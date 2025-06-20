@@ -80,17 +80,19 @@ function UserFormPage() {
             if (isEdit) {
                 response = await updateUser(id, form);
                 alert('User updated!');
+                navigate(`/users/${id}`); // 👈 redirect to single user page
             } else {
                 response = await addUser(form);
                 alert('User created!');
+                const newUserId = response.id || response._id; // depends on your backend's response
+                navigate('/thankyou'); // 👈 or you could use navigate(`/users/${newUserId}`) if you prefer
             }
-
-            navigate('/thankyou');
         } catch (err) {
             console.error(err);
             alert('Something went wrong.');
         }
     };
+
 
     return (
         <>

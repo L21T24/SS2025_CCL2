@@ -1007,6 +1007,36 @@ form label {
     background-color: #e2e2e2;
 }
 
+.profile-curve-section {
+    position: relative;
+    width: 450px;
+    height: 300px;
+    background-color: #FFD47B;
+    border-top-right-radius: 300px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-left: 3rem;
+    padding-top: 3rem;
+    box-sizing: border-box;
+    margin-top: 3rem;
+}
+
+.profile-curve-content {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-curve-content h2 {
+    font-family: "Roboto", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+}
+
+
 
 
 

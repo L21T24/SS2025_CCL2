@@ -1,142 +1,114 @@
+export const API_BASE = import.meta.env.VITE_API_BASE;
 
 export const login = async (email, password) => {
-    const response = await fetch('http://localhost:3000/login', {
+    const response = await fetch(`${API_BASE}/login`, {
         method: 'POST',
         credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
     });
     if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Login failed');
     }
-    const data = await response.json();
-    return data;
+    return await response.json();
 };
 
 export const fetchPatterns = async () => {
-    const response = await fetch('http://localhost:3000/patterns');
-
+    const response = await fetch(`${API_BASE}/patterns`);
     if (!response.ok) {
         const errorData = await response.json();
         const error = new Error(errorData.message || 'Failed to fetch patterns');
         error.status = response.status;
         throw error;
     }
-
     return await response.json();
 };
 
 export const addUser = async (userData) => {
-    const response = await fetch('http://localhost:3000/users', {
+    const response = await fetch(`${API_BASE}/users`, {
         method: 'POST',
         credentials: 'include',
-        body: userData, // userData is FormData
+        body: userData,
     });
-
     if (!response.ok) {
         const errorData = await response.json();
         const error = new Error(errorData.message || 'Failed to create user');
         error.status = response.status;
         throw error;
     }
-
-    return await response.json(); // newly created user
+    return await response.json();
 };
 
-
-
 export const updateUser = async (id, formData) => {
-    const response = await fetch(`http://localhost:3000/user/${id}`, {
+    const response = await fetch(`${API_BASE}/user/${id}`, {
         method: 'PUT',
         credentials: 'include',
-        body: formData // DO NOT set Content-Type manually
+        body: formData,
     });
-
     if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to update user');
     }
-
     return await response.json();
 };
 
 export const getPublicUser = async (id) => {
-    const response = await fetch(`http://localhost:3000/user/${id}`, {
+    const response = await fetch(`${API_BASE}/user/${id}`, {
         method: 'GET',
         credentials: 'include',
     });
     if (!response.ok) {
         throw new Error('Failed to fetch user');
     }
-    const user = await response.json();
-    return user;
+    return await response.json();
 };
 
-
-
 export const getUserById = async (id, token) => {
-    const response = await fetch(`http://localhost:3000/user/${id}`, {
+    const response = await fetch(`${API_BASE}/user/${id}`, {
         method: 'GET',
         credentials: 'include',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
     });
     if (!response.ok) {
         throw new Error('Failed to fetch user');
     }
-    const user = await response.json();
-    return user;
+    return await response.json();
 };
 
 export const getPatternsFromUser = async (id, token) => {
-    const response = await fetch(`http://localhost:3000/user/patterns/${id}`, {
+    const response = await fetch(`${API_BASE}/user/patterns/${id}`, {
         method: 'GET',
         credentials: 'include',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
     });
     if (!response.ok) {
         throw new Error('Failed to fetch user');
     }
-    const user = await response.json();
-    return user;
+    return await response.json();
 };
 
-
-
 export const addPattern = async (patternData) => {
-    const response = await fetch('http://localhost:3000/patterns/new', {
+    const response = await fetch(`${API_BASE}/patterns/new`, {
         method: 'POST',
         credentials: 'include',
-        body: patternData, // ← this is now FormData
-        // ❌ don't set headers here
+        body: patternData,
     });
-
     if (!response.ok) {
         const errorData = await response.json();
         const error = new Error(errorData.message || 'Failed to create pattern');
         error.status = response.status;
         throw error;
     }
-
     return await response.json();
 };
 
-
-
 export const updatePattern = async (id, patternData, token) => {
-    console.log(id, patternData, token, JSON.stringify(patternData))
     const patternDataObject = {};
-    patternData.forEach(function (value, key) {
+    patternData.forEach((value, key) => {
         patternDataObject[key] = value;
-    })
-    console.log(patternDataObject);
-    const response = await fetch(`http://localhost:3000/patterns/${id}`, {
+    });
+    const response = await fetch(`${API_BASE}/patterns/${id}`, {
         method: 'PUT',
         credentials: 'include',
         headers: {
@@ -145,17 +117,15 @@ export const updatePattern = async (id, patternData, token) => {
         },
         body: JSON.stringify(patternDataObject),
     });
-
     if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || 'Failed to update user');
     }
-
     return await response.json();
 };
 
 export const getPatternById = async (id, token) => {
-    const response = await fetch(`http://localhost:3000/patterns/${id}`, {
+    const response = await fetch(`${API_BASE}/patterns/${id}`, {
         method: 'GET',
         credentials: 'include',
         headers: {
@@ -163,8 +133,7 @@ export const getPatternById = async (id, token) => {
         },
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch user');
+        throw new Error('Failed to fetch pattern');
     }
-    const user = await response.json();
-    return user;
+    return await response.json();
 };

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import {getPatternsFromUser, getPublicUser} from '../services/apiService';
+import { getPatternsFromUser, getPublicUser } from '../services/apiService';
 import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
 
 function UserProfilePage() {
     const { id } = useParams();
     const [profileData, setProfileData] = useState(null);
     const [patterns, setPatterns] = useState([]);
     const [error, setError] = useState('');
-
 
     useEffect(() => {
         const fetchData = async () => {
@@ -26,25 +26,20 @@ function UserProfilePage() {
         fetchData();
     }, [id]);
 
-    if (error) return <p>{error}</p>;
-    if (!profileData) return <p>Loading...</p>;
-
     const handleLogout = async () => {
         try {
-            await fetch('http://localhost:3000/logout', {
+            await fetch('https://cc241025-10775.node.fhstp.cc/logout', {
                 credentials: 'include'
             });
-
             localStorage.removeItem('user_id');
-            window.location.href = '/'; // reload to trigger updated UI
+            window.location.href = '/';
         } catch (error) {
             console.error("Logout failed", error);
         }
     };
 
-
-
-
+    if (error) return <p>{error}</p>;
+    if (!profileData) return <p>Loading...</p>;
 
     return (
         <>
@@ -54,7 +49,6 @@ function UserProfilePage() {
                 <section className="user-readonly-form">
                     <div className="user-readonly-header">
                         <h2>{profileData.username}</h2>
-                        <span role="img" aria-label="edit" className="edit-icon"></span>
                     </div>
 
                     <div className="readonly-grid">
@@ -82,7 +76,7 @@ function UserProfilePage() {
                             >
                                 {pattern.image ? (
                                     <img
-                                        src={`http://localhost:3000/uploads/${pattern.image}`}
+                                        src={`https://cc241025-10775.node.fhstp.cc/uploads/${pattern.image}`}
                                         alt={pattern.title}
                                     />
                                 ) : (
@@ -93,10 +87,17 @@ function UserProfilePage() {
                     </div>
                 </section>
             </main>
+
+            <section className="profile-curve-section">
+                <div className="profile-curve-content">
+                    <h2>Profile Actions</h2>
+                    <button className="soft-button" onClick={handleLogout}>Logout</button>
+                    <Link to={`/user/${id}/edit`} className="soft-button">Edit Profile</Link>
+                </div>
+            </section>
+            <Footer />
         </>
-
     );
-
 }
 
 export default UserProfilePage;
