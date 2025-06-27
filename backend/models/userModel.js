@@ -73,7 +73,7 @@ let registerUser = (userData) => new Promise(async (resolve, reject) => {
         db.escape(userData.password) + ", " +
         db.escape(userData.profile_picture) + ", " +
         db.escape(userData.bio) + ", " +
-        db.escape(userData.favoruite_yarn) + ", " +
+        db.escape(userData.favourite_yarn) + ", " +
         db.escape(userData.crochet_level)
         + ")";
 

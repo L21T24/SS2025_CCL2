@@ -25,6 +25,31 @@ export const fetchPatterns = async () => {
     return await response.json();
 };
 
+export const deleteUser = async (id) => {
+    const response = await fetch(`${API_BASE}/user/${id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+    });
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to delete user');
+    }
+};
+
+
+export const deletePattern = async (id) => {
+    const response = await fetch(`${API_BASE}/patterns/${id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to delete pattern');
+    }
+};
+
+
 export const addUser = async (userData) => {
     const response = await fetch(`${API_BASE}/users`, {
         method: 'POST',
@@ -39,6 +64,7 @@ export const addUser = async (userData) => {
     }
     return await response.json();
 };
+
 
 export const updateUser = async (id, formData) => {
     const response = await fetch(`${API_BASE}/user/${id}`, {

@@ -42,10 +42,12 @@ router.get('/user/patterns/:id', patternController.getPatternsFromUser);
 router.use(authenticationService.authenticateJWT);
 
 router.get('/logout', (req, res) => {
-    res.clearCookie('accessToken'); // name of your token cookie
+    res.clearCookie('accessToken', {
+        httpOnly: true,
+        path: '/'
+    });
     res.send({ message: 'Logged out' });
 });
-
 
 
 router.post('/patterns/new', upload.single('image'), patternController.newPattern);

@@ -10,6 +10,8 @@ import ThankYouPage from "./components/ThankYouPage.jsx";
 import UserProfile from "./components/UserProfile.jsx";
 import SinglePatternPage from './components/SinglePatternPage.jsx'
 import Rulebook from './components/Rulebook.jsx'
+import FaqPage from "./components/Q&APage.jsx";
+import PrivacyPolicy from "./components/PrivacyPolicy.jsx";
 
 
 function App() {
@@ -25,6 +27,10 @@ function App() {
                 <Route path='/patterns/:id' element={<SinglePatternPage />} />
 
                 <Route path='/rulebook' element={<Rulebook />}/>
+
+                <Route path='/Q&APage' element={<FaqPage/>}/>
+
+                <Route path='/privacypolicy' element={<PrivacyPolicy />}/>
 
                 <Route path='/thankyou' element={<ThankYouPage />} />
 

@@ -47,6 +47,10 @@ p{
     color: black;          /* ensure it's black */
 }
 
+.logo:hover {
+    color: #FFD47B;
+}
+
 
 .nav-list {
     list-style: none;
@@ -76,6 +80,7 @@ p{
 
 .nav-list a:hover {
     border-width: 4px;
+    background-color: #FFD47B;
     clip-path: none;                       /* Reveal full border */
 }
 
@@ -87,7 +92,7 @@ p{
     display: flex;
     justify-content: space-between;
     font-family: 'Roboto', sans-serif;
-    margin-top: 160px;
+    /*margin-top: 160px;*/
 }
 
 .footer-left {
@@ -112,7 +117,7 @@ p{
 }
 
 .footer-column a:hover {
-    color: #333;
+    color: #FFD47B;
 }
 
 /* Main Page styling */
@@ -575,7 +580,7 @@ form label {
     color: #000;
 }
 
-.nav-button {
+/*.nav-button {
     padding: 0.5rem 1rem;
     border: 2px solid #000;
     background: white;
@@ -583,7 +588,7 @@ form label {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
-}
+}*/
 
 .nav-button:hover {
     background-color: #f0f0f0;
@@ -730,58 +735,54 @@ form label {
     }
 }
 
+/* Rulebook Page*/
 
 .rulebook-page {
-    padding: 3rem 2rem;
-    text-align: center;
-    font-family: 'Roboto', sans-serif;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto 160px auto;
+    font-family: sans-serif;
+    line-height: 1.6;
 }
 
 .rulebook-page h2 {
-    font-size: 24px;
-    margin-bottom: 3rem;
-    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 .rules-list {
     list-style: none;
     padding: 0;
-    margin: 0 auto;
-    max-width: 900px;
+    margin: 0;
 }
 
 .rule-item {
     display: flex;
     align-items: flex-start;
     margin-bottom: 2rem;
-    text-align: left;
+    gap: 1.5rem;
 }
 
 .rule-image {
     width: 60px;
     height: 60px;
-    object-fit: cover;
-    margin-right: 1.5rem;
+    object-fit: contain;
     flex-shrink: 0;
 }
 
 .rule-text h3 {
-    margin: 0;
-    font-size: 21px;
+    margin: 0 0 0.5rem 0;
     font-weight: bold;
     text-align: left;
 }
 
 .rule-text p {
-    font-size: 21px;
-    margin: 0.5rem 0 0;
-    line-height: 1.6;
+    margin: 0;
 }
 
 
-
 .rule-heading {
-    margin-top: 20px;
+    margin: 100px 0; /* adds 100px space top and bottom */
     text-align: center;
 }
 
@@ -789,6 +790,7 @@ form label {
     color: black;
     text-decoration: underline;
     transition: color 0.2s ease;
+    margin-bottom: 60px;
 }
 
 .rulelink:hover {
@@ -907,17 +909,28 @@ form label {
 }
 
 .single-pattern-back {
-    margin-top: 2rem;
-    padding: 0.5rem 1rem;
-    border: 2px solid black;
-    background: white;
+    display: block;
+    margin: 2rem auto 0 auto;
+    padding: calc(0.5rem - 1px) 1rem;
     font-size: 16px;
+    font-family: "Roboto", sans-serif;
+    font-variation-settings: "wght" 400;
+    font-weight: 400;
+    color: black;
+    background-color: transparent;
+    border:3px solid black;
+    clip-path: inset(1px);
+    box-sizing: border-box;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    width: fit-content;
+    text-align: center;
 }
 
 .single-pattern-back:hover {
     background-color: #FFD47B;
+    clip-path: none;
 }
 
 
@@ -1029,12 +1042,94 @@ form label {
     gap: 1.5rem;
 }
 
+.profile-curve-contents {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .profile-curve-content h2 {
     font-family: "Roboto", sans-serif;
     font-size: 24px;
     font-weight: 600;
     margin: 0;
 }
+
+
+.nav-button {
+    padding: 0.5rem 1rem;
+    border: 2px solid #000;
+    border-radius: 0px;
+    background: white;
+    color: #000;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+/* Q&A Page styling */
+.faq-container {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto 160px auto;
+}
+
+.faq-container h3{
+    text-align: left;
+}
+
+.faq-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Privacy Policy */
+.privacy-container {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto 160px auto;
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+.privacy-title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-updated {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.privacy-section h3 {
+    font-weight: bold;
+    text-align: left;
+    margin-top: 1.5rem;
+}
+
+.privacy-section p {
+    margin-bottom: 1rem;
+}
+
+.privacy-section ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+    list-style-type: disc;
+    font-size: 24px;
+    font-family: Roboto, sans-serif;
+    color: inherit;
+    line-height: inherit;
+}
+
+.privacy-section li {
+    margin-bottom: 0.5rem;
+}
+
+
 
 
 

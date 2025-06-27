@@ -1,4 +1,4 @@
-// SinglePatternPage.jsx
+
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import * as apiService from "../services/apiService";
@@ -7,6 +7,7 @@ import Header from "./Header.jsx";
 
 function SinglePatternPage() {
     const { id } = useParams(); // 👈 grabs pattern ID from URL
+    const loggedInUserId = localStorage.getItem('user_id');
     const [pattern, setPattern] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
@@ -15,6 +16,9 @@ function SinglePatternPage() {
         const fetchPattern = async () => {
             try {
                 const data = await apiService.getPatternById(id);
+                console.log("Fetched pattern:", data);
+                console.log("Logged-in user:", loggedInUserId);
+                console.log("Pattern owner ID:", data.user_id); // <- check this field!
                 setPattern(data);
             } catch (err) {
                 setError("Failed to load pattern.");
@@ -26,6 +30,21 @@ function SinglePatternPage() {
 
         fetchPattern();
     }, [id]);
+
+
+    const handleDelete = async () => {
+        const confirmed = window.confirm("Are you sure you want to delete this pattern?");
+        if (!confirmed) return;
+
+        try {
+            await apiService.deletePattern(id); // or `id` if it's the same
+            alert("Pattern deleted successfully.");
+            window.location.href = "/";
+        } catch (err) {
+            console.error("Delete failed:", err);
+            alert("Something went wrong while deleting the pattern.");
+        }
+    };
 
     if (isLoading) return <div className="loading-message">Loading Pattern...</div>;
     if (error) return <div className="error-message">{error}</div>;
@@ -49,8 +68,15 @@ function SinglePatternPage() {
                         ) : (
                             <div className="project-placeholder" />
                         )}
-                        <label className="single-pattern-label">Name of user</label>
-                        <div className="single-pattern-field">{pattern.username || "Unknown"}</div>
+                        <Link to="/patterns">
+                            <button className="single-pattern-back">Back to Patterns</button>
+                        </Link>
+
+                        {pattern && String(loggedInUserId) === String(pattern.user_id) && (
+                            <button className="single-pattern-back" onClick={handleDelete}>
+                                Delete Pattern
+                            </button>
+                        )}
                     </div>
 
                     {/* Right column: Pattern Info */}
@@ -73,9 +99,7 @@ function SinglePatternPage() {
                         </div>
 
 
-                        <Link to="/patterns">
-                            <button className="single-pattern-back">← Back to Patterns</button>
-                        </Link>
+
                     </div>
                 </div>
             </main>

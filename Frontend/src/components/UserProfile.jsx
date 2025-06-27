@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getPatternsFromUser, getPublicUser } from '../services/apiService';
+import {deleteUser} from '../services/apiService.js';
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 
@@ -26,12 +27,29 @@ function UserProfilePage() {
         fetchData();
     }, [id]);
 
+    const handleDelete = async () => {
+        const confirmed = window.confirm("Are you sure you want to delete your account and all your patterns?");
+        if (!confirmed) return;
+
+        try {
+            await deleteUser(id); // using the imported one
+            localStorage.removeItem('user_id');
+            window.location.href = '/';
+        } catch (err) {
+            console.error('Delete failed', err);
+            alert('Something went wrong while deleting your account.');
+        }
+    };
+
+
+
     const handleLogout = async () => {
         try {
-            await fetch('https://cc241025-10775.node.fhstp.cc/logout', {
+            await fetch('https://cc241025-10775.node.fhstp.cc/api/logout', {
                 credentials: 'include'
             });
             localStorage.removeItem('user_id');
+            localStorage.removeItem('token');
             window.location.href = '/';
         } catch (error) {
             console.error("Logout failed", error);
@@ -89,11 +107,12 @@ function UserProfilePage() {
             </main>
 
             <section className="profile-curve-section">
-                <div className="profile-curve-content">
-                    <h2>Profile Actions</h2>
-                    <button className="soft-button" onClick={handleLogout}>Logout</button>
-                    <Link to={`/user/${id}/edit`} className="soft-button">Edit Profile</Link>
+                <div className="profile-curve-contents">
+                    <button className="cute-button" onClick={handleLogout}>Logout</button>
+                    <Link to={`/user/${id}/edit`} className="cute-button">Edit Profile</Link>
+                    <button className="cute-button" onClick={handleDelete}>Delete User</button>
                 </div>
+
             </section>
             <Footer />
         </>

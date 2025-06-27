@@ -147,6 +147,7 @@ function UserFormPage() {
                                     placeholder="Favourite Yarn"
                                 />
 
+                                <label htmlFor="crochet_level">Crochet Level</label>
                                 <select
                                     className="styled-input"
                                     id="crochet_level"
@@ -160,6 +161,7 @@ function UserFormPage() {
                                     <option value="intermediate">Intermediate</option>
                                     <option value="professional">Professional</option>
                                 </select>
+
 
                                 <textarea
                                     className="styled-textarea"

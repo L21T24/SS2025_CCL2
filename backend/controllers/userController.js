@@ -48,9 +48,13 @@ function registerUser(req, res) {
 
 function deleteUser(req, res) {
     userModel.deleteUser(req.params.id)
-    .then(user => res.redirect('/'))
-    .catch(err => res.sendStatus(500));
+        .then(() => res.status(200).json({ message: 'User deleted successfully' }))
+        .catch(err => {
+            console.error(err);
+            res.status(500).json({ message: 'Failed to delete user' });
+        });
 }
+
 
 
 function loginUser(req, res) {
@@ -63,7 +67,9 @@ function loginUser(req, res) {
                 role: user.role || 'user'
             }, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
 
-            res.cookie('accessToken', token, { httpOnly: true });
+            res.cookie('accessToken', token, {
+                httpOnly: true,
+            });
             res.json({ message: 'Login successful', userId: user.user_id, token: token });
         })
         .catch(err => {

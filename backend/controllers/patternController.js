@@ -29,7 +29,7 @@ function newPattern(req, res, next) {
     patternModel.newPattern(patternData)
         .then(result => res.status(201).json({
             message: 'Pattern created',
-            patternId: result.insertId
+            project_id: result.insertId
         }))
         .catch(err => {
             console.error("Pattern creation failed:", err);
@@ -55,13 +55,13 @@ function updatePattern(req, res, next) {
         });
 }
 
-
-
-
 function deletePattern (req, res, next) {
     patternModel.deletePattern(req.params.id)
-        .then(pattern => res.redirect('/'))
-        .catch(err => res.sendStatus(500))
+        .then(() => res.status(200).json({ message: 'Pattern deleted successfully' }))
+        .catch(err => {
+            console.error("Delete failed:", err);
+            res.status(500).json({ message: 'Failed to delete pattern' });
+        });
 }
 
 function getPatternsFromUser(req, res, next) {

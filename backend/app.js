@@ -3,7 +3,7 @@ const express = require("express");
 const app = express();
 const cookieParser = require("cookie-parser");
 const port = process.env.PORT || 3000;
-//const cors = require('cors');
+const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
@@ -13,10 +13,10 @@ const db = require('./services/database.js')
 require("dotenv").config();
 
 // Enable Cross-Origin Resource Sharing (CORS)
-// app.use(cors({
-//     origin: "http://localhost:5173",
-//     credentials: true
-// }));
+ app.use(cors({
+     origin: "http://localhost:5173",
+    credentials: true
+ }));
 
 app.use(cookieParser());
 
@@ -34,7 +34,6 @@ app.use(express.static(path.join(__dirname, '../Frontend/dist')));
 
 // Use routers
 app.use('/api', indexRouter); // This handles routes defined in index.js (like /patterns)
-
 
 app.get((req, res) => {
     res.sendFile(path.join(__dirname, '../Frontend/dist', 'index.html'));

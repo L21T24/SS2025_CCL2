@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getPatternById, updatePattern, addPattern } from '../services/apiService';
 import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
 
 
 function PatternFormPage() {
@@ -92,10 +93,11 @@ function PatternFormPage() {
 
             <div className="login-section">
                 <div className="form-container">
-                    <h2>{isEdit ? 'Edit Pattern' : 'Create Pattern'}</h2>
+                    <h2>{isEdit ? 'Edit Pattern' : 'View All Patterns'}</h2>
                     {error && <p style={{color: 'red'}}>{error}</p>}
 
                     <form onSubmit={handleSubmit} className="form-flex">
+                        <h3>Create New Pattern</h3>
                         <div className="form-content">
                             <div className="form-left">
                                 <input
@@ -156,6 +158,8 @@ function PatternFormPage() {
 
                 </div>
             </div>
+
+            <Footer/>
         </>
     );
 
