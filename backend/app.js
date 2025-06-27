@@ -30,14 +30,18 @@ app.use(express.urlencoded({ extended: true }));
 // Import your routers
 const indexRouter = require('./routes/index.js');
 
-app.use(express.static(path.join(__dirname, '../Frontend/dist')));
+//app.use(express.static(path.join(__dirname, '../Frontend/dist'))); for server hosting
 
 // Use routers
-app.use('/api', indexRouter); // This handles routes defined in index.js (like /patterns)
+//app.use('/api', indexRouter); // This handles routes defined in index.js (like /patterns) for server hosting
+app.use('/', indexRouter);
 
+/*
 app.get((req, res) => {
     res.sendFile(path.join(__dirname, '../Frontend/dist', 'index.html'));
 });
+for server hosting
+ */
 
 // Start the server
 app.listen(port, () => {

@@ -61,7 +61,7 @@ function SinglePatternPage() {
                     <div className="single-pattern-left">
                         {pattern.image ? (
                             <img
-                                src={`https://cc241025-10775.node.fhstp.cc/uploads/${pattern.image}`}
+                                src={`http://localhost:3000/uploads/${pattern.image}`}
                                 alt={pattern.title}
                                 className="single-pattern-image"
                             />

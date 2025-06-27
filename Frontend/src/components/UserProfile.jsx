@@ -45,7 +45,7 @@ function UserProfilePage() {
 
     const handleLogout = async () => {
         try {
-            await fetch('https://cc241025-10775.node.fhstp.cc/api/logout', {
+            await fetch('http://localhost:3000/logout', {
                 credentials: 'include'
             });
             localStorage.removeItem('user_id');
@@ -94,7 +94,7 @@ function UserProfilePage() {
                             >
                                 {pattern.image ? (
                                     <img
-                                        src={`https://cc241025-10775.node.fhstp.cc/uploads/${pattern.image}`}
+                                        src={`http://localhost:3000/uploads/${pattern.image}`}
                                         alt={pattern.title}
                                     />
                                 ) : (

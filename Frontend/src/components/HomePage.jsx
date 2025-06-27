@@ -56,7 +56,7 @@ function HomePage() {
                             <div className="pattern-card">
                                 {currentPattern.image ? (
                                     <img
-                                        src={`https://cc241025-10775.node.fhstp.cc/uploads/${currentPattern.image}`}
+                                        src={`http://localhost:3000/uploads/${currentPattern.image}`}
                                         alt={currentPattern.title}
                                         className="project-image"
                                     />
